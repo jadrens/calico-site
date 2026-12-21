@@ -43,6 +43,13 @@ export const en = {
       unsaved: "You have unsaved settings. Are you sure you want to leave?",
       providerList: "Provider List", modelList: "Model List", provider: "Provider", model: "Model", modelId: "Model ID", addModel: "Add model", deleteModel: "Delete model", emptyModels: "No models yet.", providerRequired: "Add a provider before creating a model.", incompleteModel: "Incomplete models will not appear in tools. Select a provider and enter a Model ID.", modelAutoCompleteHelp: "Open to load models from the selected provider, or enter an ID manually.", loadingModels: "Loading models…", modelLoadFailed: "Could not load models: {error}. You can still enter an ID manually.", noModelsReturned: "The provider returned no models",
     },
+    debug: {
+      title: "Debug",
+      enabled: "Enabled",
+      disabled: "Disabled",
+      showDebugInfo: "Show debug info",
+      showDebugInfoHelp: "Display internal diagnostics such as bucket status, refill threshold, and token usage in tools.",
+    },
   },
   stylizedName: {
     part1: "This is ",
