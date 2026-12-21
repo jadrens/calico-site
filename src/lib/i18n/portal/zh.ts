@@ -45,6 +45,13 @@ export const zh: TranslationKeys = {
       unsaved: "设置尚未保存，确定要离开此页面吗？",
       providerList: "Provider List", modelList: "Model List", provider: "绑定 Provider", model: "模型", modelId: "Model ID", addModel: "添加模型", deleteModel: "删除模型", emptyModels: "还没有模型。", providerRequired: "请先添加一个 Provider，再创建模型。", incompleteModel: "未填写完整的模型不会出现在工具中，请选择 Provider 并填写 Model ID。", modelAutoCompleteHelp: "打开输入框即可从所选 Provider 加载模型，也可以手动填写 ID。", loadingModels: "正在加载模型…", modelLoadFailed: "无法加载模型：{error}。你仍然可以手动填写 ID。", noModelsReturned: "Provider 没有返回模型",
     },
+    debug: {
+      title: "调试",
+      enabled: "已开启",
+      disabled: "已关闭",
+      showDebugInfo: "显示调试信息",
+      showDebugInfoHelp: "在工具页面中显示桶剩余、补充阈值、令牌用量等内部调试信息。",
+    },
   },
   stylizedName: {
     part1: "这里是",

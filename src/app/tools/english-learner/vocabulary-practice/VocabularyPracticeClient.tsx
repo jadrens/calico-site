@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useEffectEvent, useRef, useState, type RefObject } from "react";
+import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import Link from "next/link";
 import BackToEnglishLearner from "../BackToEnglishLearner";
 import { Alert, Autocomplete, Box, Button, Card, CardContent, Chip, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, IconButton, LinearProgress, Stack, Switch, Tab, Tabs, TextField, Tooltip, Typography } from "@mui/material";
@@ -31,6 +31,7 @@ import { useDocumentTitle } from "@hooks/app/useDocumentTitle";
 import { useI18n } from "@lib/i18n/app";
 import { vocabularyPracticeTranslations } from "@lib/i18n/vocabulary-practice";
 import { useSiteUrl } from "@lib/site-url";
+import { DEBUG_INFO_KEY, readDebugInfoEnabled } from "@lib/debug-settings";
 import { getLlmModels, getLlmProfiles, LlmClient, type LlmModelProfile, type LlmProfile } from "@lib/llm";
 import { useAuth } from "@lib/client-api/use-auth";
 import { ApiError, authSession, dictionaryApi, toolsApi, vocabularyDrillApi, type DrillMeaning, type VocabularyCollection } from "@lib/client-api";
@@ -64,14 +65,29 @@ interface StatDelta { reviews?: import("@lib/vocabulary-practice/collection-memo
 
 function normalize(value: string) { return value.trim().toLocaleLowerCase().replace(/[’]/g, "'").replace(/\s+/g, " "); }
 function lettersOnly(value: string) { return value.toLocaleLowerCase().replace(/[^a-z]/g, ""); }
-function wordInputOnly(value: string) { return value.toLocaleLowerCase().replace(/[^a-z -]/g, ""); }
+function wordInputOnly(value: string) { return value.toLocaleLowerCase().replace(/[^a-z '-]/g, ""); }
 function isImeEvent(event: { isComposing?: boolean; nativeEvent?: { isComposing?: boolean }; keyCode?: number }) { return Boolean(event.isComposing || event.nativeEvent?.isComposing || event.keyCode === 229); }
+function moveCaretToEnd(input: HTMLInputElement | null) {
+  if (!input) return;
+  const end = input.value.length;
+  try { input.setSelectionRange(end, end); } catch { /* ignore unsupported input types */ }
+}
 function modeFromHash(hash: string): Mode | null { const value = hash.replace(/^#/, "").toLocaleLowerCase(); return modes.includes(value as Mode) ? value as Mode : null; }
 function shuffled<T>(items: T[]) { const result = [...items]; for (let index = result.length - 1; index > 0; index--) { const swap = Math.floor(Math.random() * (index + 1)); [result[index], result[swap]] = [result[swap], result[index]]; } return result; }
 function isSameCatalog(order: number[], ids: number[]) { if (order.length !== ids.length) return false; const available = new Set(ids); return order.every(id => available.has(id)); }
 function isCatalogOrder(order: number[], ids: number[]) { return order.length === ids.length && order.every((id, index) => id === ids[index]); }
 function randomHintIndexes(word: string, firstMustBeInitial = false) { const count = lettersOnly(word).length; if (count <= 1) return []; const hintCount = count <= 6 ? 1 : 2; const indexes = Array.from({ length: count }, (_, index) => index).filter(index => !firstMustBeInitial || index !== 0); for (let index = indexes.length - 1; index > 0; index--) { const swap = Math.floor(Math.random() * (index + 1)); [indexes[index], indexes[swap]] = [indexes[swap], indexes[index]]; } return [...(firstMustBeInitial ? [0] : []), ...indexes.slice(0, hintCount - (firstMustBeInitial ? 1 : 0))].sort((a, b) => a - b); }
 function normalizeMeanings(value: unknown): DrillMeaning[] { let parsed = value; if (typeof parsed === "string") { try { parsed = JSON.parse(parsed); } catch { return []; } } if (!Array.isArray(parsed)) return []; return parsed.flatMap(item => { if (!item || typeof item !== "object") return []; const text = String((item as { text?: unknown }).text || "").trim(); const rawPart = String((item as { partOfSpeech?: unknown }).partOfSpeech || "other"); const normalizedPart = rawPart === "vti" ? "v" : rawPart; const allowed: DrillMeaning["partOfSpeech"][] = ["vt", "vi", "v", "adj", "adv", "n", "prep", "conj", "pron", "int", "num", "art", "other"]; const partOfSpeech = allowed.includes(normalizedPart as DrillMeaning["partOfSpeech"]) ? normalizedPart as DrillMeaning["partOfSpeech"] : "other"; return text ? [{ text, partOfSpeech }] : []; }); }
+function normalizeCollections(items: VocabularyCollection[]): VocabularyCollection[] {
+  return items.map(collection => ({
+    ...collection,
+    items: collection.items.map(item => ({
+      ...item,
+      sourceWordId: Number(item.sourceWordId),
+      meanings: normalizeMeanings(item.meanings),
+    })),
+  }));
+}
 function exerciseMeanings(exercise: Exercise) { return (exercise.meanings?.length ? exercise.meanings : [{ text: exercise.chinese, partOfSpeech: "other" as const }]).slice(0, 4); }
 
 const meaningColors: Record<DrillMeaning["partOfSpeech"], "primary" | "secondary" | "success" | "info" | "warning" | "error" | "default"> = {
@@ -187,6 +203,22 @@ export default function VocabularyPracticeClient() {
   const [phoneticTabGlyph, setPhoneticTabGlyph] = useState("ə");
   const [phoneticRevealed, setPhoneticRevealed] = useState(false);
   const [wrongFlash, setWrongFlash] = useState(false); const [forgotten, setForgotten] = useState(false);
+  const [showDebugInfo, setShowDebugInfo] = useState(false);
+  const wrongFlashRafRef = useRef<number | null>(null);
+  const wrongFlashTimerRef = useRef<number | null>(null);
+  const triggerWrongFlash = useCallback(() => {
+    if (wrongFlashRafRef.current !== null) window.cancelAnimationFrame(wrongFlashRafRef.current);
+    if (wrongFlashTimerRef.current !== null) window.clearTimeout(wrongFlashTimerRef.current);
+    setWrongFlash(false);
+    wrongFlashRafRef.current = window.requestAnimationFrame(() => {
+      wrongFlashRafRef.current = null;
+      setWrongFlash(true);
+      wrongFlashTimerRef.current = window.setTimeout(() => {
+        wrongFlashTimerRef.current = null;
+        setWrongFlash(false);
+      }, 650);
+    });
+  }, []);
   const [position, setPosition] = useState(0); const [total, setTotal] = useState(0); const [bucketRemaining, setBucketRemaining] = useState(0); const [tokenUsage, setTokenUsage] = useState(0);
   const bucketRef = useRef<Exercise[]>([]); const pendingBucketRef = useRef<Promise<Exercise[]> | null>(null); const refillInFlightRef = useRef(false); const awaitingExerciseRef = useRef(false); const progressRef = useRef<LocalProgress | null>(null); const loadingRef = useRef(false); const loadSequenceRef = useRef(0); const collectionsRef = useRef<VocabularyCollection[]>([]);
   const shownQuestionRef = useRef(""); const outcomeRecordedRef = useRef(false); const statsFlushRef = useRef<Promise<void> | null>(null);
@@ -244,8 +276,16 @@ export default function VocabularyPracticeClient() {
       }
       if (savedPauseAfterCorrect !== null) setPauseAfterCorrect(savedPauseAfterCorrect === "true");
       if (savedSpeakAfterCorrect !== null) setSpeakAfterCorrect(savedSpeakAfterCorrect === "true");
+      setShowDebugInfo(readDebugInfoEnabled());
     }, 0);
-    return () => window.clearTimeout(timer);
+    const syncDebug = (event: StorageEvent) => {
+      if (event.key === null || event.key === DEBUG_INFO_KEY) setShowDebugInfo(readDebugInfoEnabled());
+    };
+    window.addEventListener("storage", syncDebug);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("storage", syncDebug);
+    };
   }, []);
   useEffect(() => { collectionsRef.current = collections; }, [collections]);
   useEffect(() => { firstLetterHintRef.current = firstLetterHint; }, [firstLetterHint]);
@@ -428,6 +468,8 @@ export default function VocabularyPracticeClient() {
     activeAudioRef.current?.pause();
     for (const url of generatedAudioRef.current.values()) URL.revokeObjectURL(url);
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (wrongFlashRafRef.current !== null) window.cancelAnimationFrame(wrongFlashRafRef.current);
+    if (wrongFlashTimerRef.current !== null) window.clearTimeout(wrongFlashTimerRef.current);
   }, []);
   const flushStats = useCallback(async () => {
     const { status, user } = authSession.getSnapshot();
@@ -471,12 +513,7 @@ export default function VocabularyPracticeClient() {
           if (!isCurrent()) return;
           const data = await vocabularyDrillApi.userData();
           if (!isCurrent()) return;
-          const normalized = data.collections.map(collection => ({
-            ...collection,
-            items: collection.items.map(item => ({
-              ...item, sourceWordId: Number(item.sourceWordId), meanings: normalizeMeanings(item.meanings),
-            })),
-          }));
+          const normalized = normalizeCollections(data.collections);
           collectionsRef.current = normalized;
           setCollections(normalized);
           setCollectionId(current => normalized.some(collection => collection.collectionId === current)
@@ -546,8 +583,9 @@ export default function VocabularyPracticeClient() {
       if (forceReorder) await vocabularyDrillApi.reorderCollection(targetDataset.slice(11));
       const data = await vocabularyDrillApi.userData();
       if (sequence !== loadSequenceRef.current) return;
-      collectionsRef.current = data.collections; setCollections(data.collections);
-      const collection = data.collections.find(item => targetDataset === `collection:${item.collectionId}`);
+      const normalized = normalizeCollections(data.collections);
+      collectionsRef.current = normalized; setCollections(normalized);
+      const collection = normalized.find(item => targetDataset === `collection:${item.collectionId}`);
       if (!collection) throw new Error("collection_not_found");
       ids = collection.items.map(item => Number(item.sourceWordId)); orderGeneratedAt = collection.orderGeneratedAt;
     } else { ids = await vocabularyDrillApi.wordIds(targetDataset, targetMode); }
@@ -672,7 +710,10 @@ export default function VocabularyPracticeClient() {
   useEffect(() => { if (mode === "phonetic" && exercise && autoSpeak) speak(exercise.english); }, [autoSpeak, exercise, mode, speak]);
   useEffect(() => {
     if (!exercise || loading || readyToAdvance || anyDialogOpen) return;
-    const frame = window.requestAnimationFrame(() => answerInputRef.current?.focus());
+    const frame = window.requestAnimationFrame(() => {
+      answerInputRef.current?.focus();
+      moveCaretToEnd(answerInputRef.current);
+    });
     return () => window.cancelAnimationFrame(frame);
   }, [anyDialogOpen, exercise, forgotten, loading, mode, readyToAdvance, wrongFlash]);
 
@@ -726,7 +767,15 @@ export default function VocabularyPracticeClient() {
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
-      if (!event.ctrlKey || event.altKey || event.metaKey || event.repeat || isImeEvent(event) || anyDialogOpen) return;
+      if (isImeEvent(event) || anyDialogOpen) return;
+      if (event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+        event.preventDefault();
+        if (event.repeat || loading) return;
+        if (event.key === "ArrowLeft" && position > 1) void previousQuestion();
+        if (event.key === "ArrowRight" && position <= total && total > 0) void nextQuestion();
+        return;
+      }
+      if (!event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
       const key = event.key.toLocaleLowerCase();
       if (event.shiftKey) {
         if (key === "l" && exercise) {
@@ -760,6 +809,8 @@ export default function VocabularyPracticeClient() {
       const target = event.target;
       const isEditable = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || (target instanceof HTMLElement && target.isContentEditable);
       if (isEditable) return;
+      const isInteractiveControl = target instanceof HTMLElement && Boolean(target.closest('button, a[href], [role="tab"], [role="button"], select'));
+      if (isInteractiveControl && (event.key === "Enter" || event.key === " ")) return;
       if (readyToAdvance) {
         if (event.key === "Enter" && !event.repeat) {
           event.preventDefault();
@@ -782,6 +833,7 @@ export default function VocabularyPracticeClient() {
         event.preventDefault();
         setAnswer(value => (mode === "meaning" ? lettersOnly(value) : value).slice(0, -1));
         answerInputRef.current?.focus();
+        window.requestAnimationFrame(() => moveCaretToEnd(answerInputRef.current));
         return;
       }
       if (mode === "meaning") {
@@ -790,11 +842,13 @@ export default function VocabularyPracticeClient() {
           const maxLength = lettersOnly(exercise.english).length;
           setAnswer(value => lettersOnly(value + event.key).slice(0, maxLength));
           answerInputRef.current?.focus();
+          window.requestAnimationFrame(() => moveCaretToEnd(answerInputRef.current));
         }
-      } else if (/^[a-zA-Z -]$/.test(event.key)) {
+      } else if (/^[a-zA-Z '-]$/.test(event.key)) {
         event.preventDefault();
         setAnswer(value => wordInputOnly(value + event.key));
         answerInputRef.current?.focus();
+        window.requestAnimationFrame(() => moveCaretToEnd(answerInputRef.current));
       }
     };
     window.addEventListener("keydown", handlePracticeKeyboard);
@@ -852,7 +906,7 @@ export default function VocabularyPracticeClient() {
     const expectedMeanings = exerciseMeanings(exercise);
     const submittedMeanings = expectedMeanings.map((_meaning, index) => meaningAnswers[index]?.trim() || "");
     if (mode === "word" ? submittedMeanings.some(value => !value) : !answer.trim()) return;
-    if (mode !== "word") { const isCorrect = mode === "meaning" ? lettersOnly(answer) === lettersOnly(exercise.english) : normalize(answer) === normalize(exercise.english); if (isCorrect) { recordCorrect(); if (mode === "meaning" && speakAfterCorrect) speak(exercise.english); if (pauseAfterCorrect) setAnswerCorrect(true); else await nextQuestion(); } else { recordWrong(); setWrongFlash(false); window.requestAnimationFrame(() => { setWrongFlash(true); window.setTimeout(() => setWrongFlash(false), 650); }); } return; }
+    if (mode !== "word") { const isCorrect = mode === "meaning" ? lettersOnly(answer) === lettersOnly(exercise.english) : normalize(answer) === normalize(exercise.english); if (isCorrect) { recordCorrect(); if (mode === "meaning" && speakAfterCorrect) speak(exercise.english); if (pauseAfterCorrect) setAnswerCorrect(true); else await nextQuestion(); } else { recordWrong(); triggerWrongFlash(); } return; }
     if (!selected || !provider) { setError(copy.llmNeeded); return; }
     const sequence = loadSequenceRef.current;
     loadingRef.current = true;
@@ -868,8 +922,8 @@ export default function VocabularyPracticeClient() {
       if (sequence !== loadSequenceRef.current) return;
       if (!result) throw new Error("Incomplete grading workflow");
       const completed = result as Grade;
-      if (completed.isCorrect) { recordCorrect(); loadingRef.current = false; setLoading(false); if (pauseAfterCorrect) setAnswerCorrect(true); else await nextQuestion(); } else { recordWrong(); setGrade(completed); setWrongFlash(false); window.requestAnimationFrame(() => { setWrongFlash(true); window.setTimeout(() => setWrongFlash(false), 650); }); }
-    } catch { if (sequence === loadSequenceRef.current) setError(copy.gradeFailed); } finally { if (sequence === loadSequenceRef.current) { loadingRef.current = false; setLoading(false); } }
+      if (completed.isCorrect) { recordCorrect(); loadingRef.current = false; setLoading(false); if (pauseAfterCorrect) setAnswerCorrect(true); else await nextQuestion(); } else { recordWrong(); setGrade(completed); triggerWrongFlash(); }
+    } catch { if (sequence === loadSequenceRef.current) setError(copy.gradeFailed); } finally { if (sequence === loadSequenceRef.current && !awaitingExerciseRef.current) { loadingRef.current = false; setLoading(false); } }
   }
 
   async function saveFavorite() {
@@ -958,13 +1012,13 @@ export default function VocabularyPracticeClient() {
 
   async function transferCollectionItem() {
     if (!exercise || !dataset.startsWith("collection:") || transferring) return;
-    const sourceCollection = collections.find(item => dataset === `collection:${item.collectionId}`); if (!sourceCollection) return;
+    const sourceCollection = collectionsRef.current.find(item => dataset === `collection:${item.collectionId}`); if (!sourceCollection) return;
     setTransferring(true);
     try {
       await flushStats();
       const result = await vocabularyDrillApi.transferItem({ collectionId: sourceCollection.collectionId, dataset: exercise.sourceDataset || "custom", sourceWordId: exercise.id });
       const data = await vocabularyDrillApi.userData();
-      const normalized = data.collections.map(collection => ({ ...collection, items: collection.items.map(item => ({ ...item, sourceWordId: Number(item.sourceWordId), meanings: normalizeMeanings(item.meanings) })) }));
+      const normalized = normalizeCollections(data.collections);
       collectionsRef.current = normalized; setCollections(normalized);
       const remaining = normalized.find(item => item.collectionId === sourceCollection.collectionId)?.items || [];
       globalToast.success(result.restored ? copy.restoredToOriginal : copy.movedToTransferred);
@@ -1017,7 +1071,7 @@ export default function VocabularyPracticeClient() {
   return <div className="page-below-navbar flex flex-col"><Box component="main" sx={{ flex: 1, px: { xs: 2, md: 3 }, py: 5 }}><Box sx={{ maxWidth: 780, mx: "auto" }}>
     <BackToEnglishLearner sx={{ mb: 2 }} />
     <Card variant="outlined" sx={{ borderRadius: 3, overflow: mode === "meaning" ? "visible" : "hidden" }}><CardContent><Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(0,1fr) auto" }, gap: 1.25, alignItems: "center" }}><Autocomplete size="small" options={datasets} value={datasets.find((item) => item.id === dataset) || builtInDatasets[0]} disableClearable getOptionLabel={(item) => item.name} onChange={(_event, value) => setDataset(value.id)} renderInput={(params) => <TextField {...params} label={copy.dataset} slotProps={{ ...params.slotProps, htmlInput: { ...params.slotProps.htmlInput, readOnly: true, sx: { userSelect: "none", cursor: "pointer" } } }} />} /><Stack direction="row" spacing={.5} sx={{ justifyContent: { xs: "flex-start", md: "flex-end" } }}><Tooltip title={copy.addCustomWord}><span><IconButton size="small" aria-label={copy.addCustomWord} disabled={status !== "authenticated" || user?.status !== 1} onClick={() => setCustomWordOpen(true)}><AddRoundedIcon fontSize="small" /></IconButton></span></Tooltip><Tooltip title={copy.createCollection}><span><IconButton size="small" aria-label={copy.createCollection} disabled={status !== "authenticated" || user?.status !== 1} onClick={() => { setResumeFavoriteAfterCollectionCreate(false); setCollectionDialogOpen(true); }}><CreateNewFolderRoundedIcon fontSize="small" /></IconButton></span></Tooltip>{selectedCollection && <Tooltip title={copy.deleteCurrentCollection}><IconButton size="small" color="error" aria-label={copy.deleteCurrentCollection} onClick={() => setCollectionDeleteOpen(true)}><DeleteForeverRoundedIcon fontSize="small" /></IconButton></Tooltip>}</Stack></Box></CardContent><Tabs value={mode} onChange={(_event, value: Mode) => { if (value === "phonetic") choosePhoneticTabGlyph(); setMode(value); window.location.hash = value; }} variant="fullWidth"><Tab value="phonetic" aria-label={copy.phonetic} label={<Tooltip title={copy.phonetic}><Box><ModeLabel from={phoneticTabGlyph} to="A" /></Box></Tooltip>} /><Tab value="meaning" aria-label={copy.meaning} label={<Tooltip title={copy.meaning}><Box><ModeLabel from="文" to="A" /></Box></Tooltip>} /><Tab value="word" aria-label={copy.word} label={<Tooltip title={copy.word}><Box><ModeLabel from="A" to="文" /></Box></Tooltip>} /></Tabs><CardContent><Stack spacing={2.25}>
-      <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}><Box sx={{ flex: 1 }}><Typography variant="caption" color="text.secondary">{copy.progress}：{position} / {total || "…"}</Typography><LinearProgress variant={total ? "determinate" : "indeterminate"} value={total ? position / total * 100 : undefined} sx={{ mt: .5 }} /><Stack direction="row" spacing={1.5} sx={{ mt: .5 }}><Typography variant="caption" color="text.secondary">{copy.bucket}: {bucketRemaining} / {bucketCapacity} · {copy.refillThreshold}: {refillThreshold}</Typography>{mode === "word" && <Typography variant="caption" color="text.secondary">{copy.tokens}: {tokenUsage}</Typography>}</Stack></Box><Stack direction="row" spacing={.5}><Tooltip title={copy.sync}><span><IconButton size="small" aria-label={copy.sync} disabled={status !== "authenticated" || user?.status !== 1} onClick={() => { setSyncError(""); setSyncOpen(true); }}><CloudSyncRoundedIcon fontSize="small" /></IconButton></span></Tooltip><Tooltip title={copy.reset}><IconButton size="small" aria-label={copy.reset} disabled={loading} onClick={() => void loadMode(dataset, mode, true)}><RestartAltRoundedIcon fontSize="small" /></IconButton></Tooltip></Stack></Stack>
+      <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}><Box sx={{ flex: 1 }}><Typography variant="caption" color="text.secondary">{copy.progress}：{position} / {total || "…"}</Typography><LinearProgress variant={total ? "determinate" : "indeterminate"} value={total ? position / total * 100 : undefined} sx={{ mt: .5 }} />{showDebugInfo && <Stack direction="row" spacing={1.5} sx={{ mt: .5 }}><Typography variant="caption" color="text.secondary">{copy.bucket}: {bucketRemaining} / {bucketCapacity} · {copy.refillThreshold}: {refillThreshold}</Typography>{mode === "word" && <Typography variant="caption" color="text.secondary">{copy.tokens}: {tokenUsage}</Typography>}</Stack>}</Box><Stack direction="row" spacing={.5}><Tooltip title={copy.sync}><span><IconButton size="small" aria-label={copy.sync} disabled={status !== "authenticated" || user?.status !== 1} onClick={() => { setSyncError(""); setSyncOpen(true); }}><CloudSyncRoundedIcon fontSize="small" /></IconButton></span></Tooltip><Tooltip title={copy.reset}><IconButton size="small" aria-label={copy.reset} disabled={loading} onClick={() => void loadMode(dataset, mode, true)}><RestartAltRoundedIcon fontSize="small" /></IconButton></Tooltip></Stack></Stack>
       <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}><Tooltip title={copy.previousWithShortcut} arrow><span><IconButton aria-label={copy.previous} disabled={loading || position <= 1} onClick={() => void previousQuestion()}><ChevronLeftRoundedIcon /></IconButton></span></Tooltip><TextField fullWidth size="small" label={copy.findWord} value={searchWord} onChange={event => setSearchWord(event.target.value)} onKeyDown={event => { if (isImeEvent(event)) return; if (event.key === "Enter") { event.preventDefault(); void findWord(); } }} slotProps={{ input: { endAdornment: <Tooltip title={copy.searchWithShortcut}><IconButton edge="end" onClick={() => void findWord()}><SearchRoundedIcon /></IconButton></Tooltip> } }} /><Tooltip title={copy.nextWithShortcut} arrow><span><IconButton aria-label={copy.next} disabled={loading || total === 0 || position > total} onClick={() => void nextQuestion()}><NavigateNextRoundedIcon /></IconButton></span></Tooltip></Stack>
       {mode === "word" && models.length > 0 && <Autocomplete size="small" options={models} value={selected} disableClearable getOptionLabel={(item) => item.name || item.modelId} isOptionEqualToValue={(a, b) => a.id === b.id} onChange={(_e, value) => setModelId(value.id)} renderInput={(params) => <TextField {...params} label={copy.model} slotProps={{ ...params.slotProps, htmlInput: { ...params.slotProps.htmlInput, readOnly: true, sx: { userSelect: "none", cursor: "pointer" } } }} />} />}
       {mode === "word" && exercise?.exerciseKind !== "dictionary" && (!selected || !provider) && <Alert severity="info" action={<Button component={Link} href={settingsUrl}>{copy.settings}</Button>}>{copy.llmNeeded}</Alert>}
@@ -1033,7 +1087,7 @@ export default function VocabularyPracticeClient() {
         {(forgotten || answerCorrect) && Boolean(exercise.examples?.length) && <Box sx={{ p: 2, borderLeft: 3, borderColor: "primary.main", bgcolor: "action.hover", borderRadius: 1 }}><Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>{copy.dictionaryExamples}</Typography>{exercise.examples?.slice(0, 3).map((example, index) => <Box key={index} sx={{ mt: .75 }}><Typography variant="body2" sx={{ fontStyle: "italic" }}>{example.en}</Typography>{example.zh && <Typography variant="body2" color="text.secondary">{example.zh}</Typography>}</Box>)}</Box>}
         {!(mode === "word" && exercise.exerciseKind === "dictionary") && <Tooltip title={copy.forgotWithShortcut}><Box component="span" sx={{ display: "flex", width: "100%" }}><Button fullWidth size="large" variant="outlined" disabled={loading || forgotten || answerCorrect} onClick={() => void forgetAnswer()}>{copy.forgot}<Box component="kbd" sx={{ minWidth: 22, height: 22, ml: .75, px: .6, display: "inline-grid", placeItems: "center", border: "1px solid #808080", borderRadius: 1, bgcolor: "background.paper", color: "inherit", boxShadow: "0 2px 0 rgba(0,0,0,.35)", fontFamily: "monospace", fontSize: 13, lineHeight: 1 }}>;</Box></Button></Box></Tooltip>}
         {grade && !grade.isCorrect && !forgotten && !answerCorrect && <Alert severity="warning">{grade.feedback}</Alert>}
-        {exercise.exerciseKind === "dictionary" && mode === "word" ? <Tooltip title={`${copy.next} (Ctrl + J)`}><Button fullWidth size="large" variant="contained" endIcon={<NavigateNextRoundedIcon />} onClick={() => void nextQuestion()}>{copy.next}</Button></Tooltip> : readyToAdvance ? <Tooltip title={`${copy.next} (Ctrl + J)`}><Button fullWidth size="large" variant="contained" color={answerCorrect ? "success" : "primary"} endIcon={<NavigateNextRoundedIcon />} onClick={() => void nextQuestion()}>{copy.next}</Button></Tooltip> : <Tooltip title={mode === "word" ? copy.check : `${copy.check} (Enter)`}><Box component="span" sx={{ display: "flex", justifyContent: "center" }}><Button size="large" variant="contained" disabled={loading || (mode === "word" ? exerciseMeanings(exercise).some((_meaning, index) => !meaningAnswers[index]?.trim()) || !selected || !provider : !answer.trim())} onClick={() => void checkAnswer()}>{loading ? copy.checking : copy.check}</Button></Box></Tooltip>}
+        {exercise.exerciseKind === "dictionary" && mode === "word" ? <Tooltip title={`${copy.next} (Alt + → / Ctrl + J)`}><Button fullWidth size="large" variant="contained" endIcon={<NavigateNextRoundedIcon />} onClick={() => void nextQuestion()}>{copy.next}</Button></Tooltip> : readyToAdvance ? <Tooltip title={`${copy.next} (Alt + → / Ctrl + J)`}><Button fullWidth size="large" variant="contained" color={answerCorrect ? "success" : "primary"} endIcon={<NavigateNextRoundedIcon />} onClick={() => void nextQuestion()}>{copy.next}</Button></Tooltip> : <Tooltip title={mode === "word" ? copy.check : `${copy.check} (Enter)`}><Box component="span" sx={{ display: "flex", justifyContent: "center" }}><Button size="large" variant="contained" disabled={loading || (mode === "word" ? exerciseMeanings(exercise).some((_meaning, index) => !meaningAnswers[index]?.trim()) || !selected || !provider : !answer.trim())} onClick={() => void checkAnswer()}>{loading ? copy.checking : copy.check}</Button></Box></Tooltip>}
       </>}
       <Typography component="a" href="https://github.com/Jimmy-xuzimo/gaokao-vocab" target="_blank" rel="noreferrer" variant="caption" color="text.secondary" sx={{ alignSelf: "center" }}>{copy.source}</Typography>
     </Stack></CardContent></Card>
@@ -1075,8 +1129,11 @@ export default function VocabularyPracticeClient() {
 
 function SpellingSlots({ inputRef, word, hintIndexes, value, label, wrongFlash, correct, revealed, onChange, onSubmit, onForget }: { inputRef: RefObject<HTMLInputElement | null>; word: string; hintIndexes: number[]; value: string; label: string; wrongFlash: boolean; correct: boolean; revealed: boolean; onChange: (value: string) => void; onSubmit: () => void; onForget: () => void }) {
   const typedLetters = lettersOnly(value); const totalLetters = lettersOnly(word).length; const hinted = new Set(hintIndexes); const locked = correct; let letterIndex = 0;
+  useLayoutEffect(() => {
+    if (document.activeElement === inputRef.current) moveCaretToEnd(inputRef.current);
+  }, [inputRef, locked, typedLetters]);
   return <Stack spacing={1}><Typography variant="caption" color="text.secondary">{label}</Typography><Box sx={{ position: "relative", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: ".08em", py: 1.5, cursor: locked ? "default" : "text", fontSize: 22 }}>
     {[...word].map((character, index) => { const isLetter = /[a-z]/i.test(character); if (!isLetter) return <Box component="span" aria-hidden key={index} sx={{ width: character === " " ? ".66em" : ".45em", overflow: "visible", whiteSpace: "pre", textAlign: "center", alignSelf: "end", color: correct ? "success.main" : character === " " ? "rgba(255,255,255,.45)" : "text.secondary", fontFamily: "monospace", fontSize: character === " " ? ".8em" : "1em", lineHeight: "36px" }}>{character === " " ? "␣" : character}</Box>; const currentLetter = letterIndex++; const isHinted = hinted.has(currentLetter); const isGuide = isHinted || revealed; const entered = typedLetters[currentLetter] || ""; const wrongLetter = isGuide && Boolean(entered) && entered !== character.toLocaleLowerCase(); const isCursor = !locked && currentLetter === typedLetters.length && typedLetters.length < totalLetters; const display = entered || (isGuide ? character : ""); return <Box key={index} sx={{ position: "relative", width: ".66em", height: 36, display: "grid", placeItems: "center", bgcolor: correct ? "rgba(46, 125, 50, .16)" : wrongLetter && revealed ? "rgba(211, 47, 47, .12)" : revealed && !entered ? "rgba(255, 193, 7, .16)" : "transparent", borderBottom: 2, borderColor: correct ? "success.main" : wrongFlash || wrongLetter ? "error.main" : revealed ? (entered ? "primary.main" : "warning.main") : isHinted ? "primary.main" : "divider", color: correct ? "success.main" : wrongFlash || wrongLetter ? "error.main" : revealed ? "text.primary" : isHinted ? "primary.main" : "text.primary", opacity: isGuide && !entered && !wrongFlash && !correct ? .45 : 1, animation: wrongFlash ? "wrongPulse .22s ease-in-out 3" : "none", "&::after": isCursor ? { content: "\"\"", position: "absolute", left: 0, right: 0, bottom: -2, height: 2, bgcolor: "primary.main", animation: "cursorBlink 1s steps(1,end) infinite" } : undefined, "@keyframes cursorBlink": { "0%,45%": { opacity: 1 }, "46%,100%": { opacity: 0 } }, "@keyframes wrongPulse": { "0%,100%": { opacity: 1 }, "50%": { opacity: .2 } }, fontFamily: "monospace", fontSize: "1em", fontWeight: 700 }}>{display}</Box>; })}
-    <Box component="input" ref={inputRef} autoFocus readOnly={locked} aria-label={label} value={typedLetters} maxLength={totalLetters} onChange={(event) => { if (!locked) onChange(lettersOnly(event.currentTarget.value).slice(0, totalLetters)); }} onKeyDown={(event) => { if (isImeEvent(event)) return; if (locked) { if (event.key === "Enter" && !event.repeat) { event.preventDefault(); onSubmit(); } return; } if (event.key === ";") { event.preventDefault(); onForget(); } else if (event.key === "Enter") { event.preventDefault(); onSubmit(); } }} sx={{ position: "absolute", inset: 0, width: "100%", opacity: 0, cursor: locked ? "default" : "text" }} />
+    <Box component="input" ref={inputRef} autoFocus readOnly={locked} aria-label={label} value={typedLetters} maxLength={totalLetters} onFocus={(event) => moveCaretToEnd(event.currentTarget)} onClick={(event) => moveCaretToEnd(event.currentTarget)} onMouseUp={(event) => { event.preventDefault(); moveCaretToEnd(event.currentTarget); }} onChange={(event) => { if (!locked) { onChange(lettersOnly(event.currentTarget.value).slice(0, totalLetters)); moveCaretToEnd(event.currentTarget); } }} onKeyDown={(event) => { if (isImeEvent(event)) return; if (locked) { if (event.key === "Enter" && !event.repeat) { event.preventDefault(); onSubmit(); } return; } if (!event.altKey && !event.ctrlKey && !event.metaKey && (event.key === "ArrowLeft" || event.key === "ArrowRight" || event.key === "ArrowUp" || event.key === "ArrowDown" || event.key === "Home" || event.key === "End")) { event.preventDefault(); moveCaretToEnd(event.currentTarget); return; } if (event.key === ";") { event.preventDefault(); onForget(); } else if (event.key === "Enter") { event.preventDefault(); onSubmit(); } }} sx={{ position: "absolute", inset: 0, width: "100%", opacity: 0, cursor: locked ? "default" : "text" }} />
   </Box></Stack>;
 }
