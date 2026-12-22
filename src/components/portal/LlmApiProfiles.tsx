@@ -263,7 +263,7 @@ export default function LlmApiProfiles() {
           inputValue={profile.baseUrl}
           onInputChange={(_event, value) => changeBaseUrl(profile, value)}
           onChange={(_event, value) => changeBaseUrl(profile, typeof value === "string" ? value : value?.url || "")}
-          renderOption={(props, option) => <Box component="li" {...props} key={option.url} sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start !important" }}><Typography variant="body2" sx={{ fontWeight: 700 }}>{option.label}</Typography><Typography variant="caption" color="text.secondary">{option.url}</Typography></Box>}
+          renderOption={(props, option) => <Box component="li" {...props} key={option.url} sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start !important" }}><Typography variant="body2" sx={{ fontWeight: 700 }}>{option.label}</Typography><Typography variant="caption" color="textSecondary">{option.url}</Typography></Box>}
           renderInput={(params) => <TextField {...params} fullWidth label={copy.url} placeholder={defaults[profile.type]} helperText={profile.baseUrl ? `${copy.actualEndpoint}: ${resolveLlmEndpoint(profile.type, profile.baseUrl)}` : copy.urlHelp} />}
         />
       </Stack>

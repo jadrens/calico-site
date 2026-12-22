@@ -119,7 +119,7 @@ export default function MtoolsClient() {
                     <Typography variant="h6" sx={{ fontWeight: 600, mb: 0.5 }}>
                       {tool.title}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" color="textSecondary">
                       {tool.description}
                     </Typography>
                   </Box>

@@ -113,7 +113,7 @@ export default function ResetPasswordClient({ initialEmail }: { initialEmail: st
       description={copy.description}
       icon={<LockResetRoundedIcon fontSize="large" />}
       footer={
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {copy.remembered}{" "}
           <MuiLink href="/login" sx={{ fontWeight: 700 }}>
             {copy.login}

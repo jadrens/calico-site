@@ -247,7 +247,7 @@ export default function PdfImpositionClient() {
                       {s.title}
                     </Typography>
                   </Box>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" color="textSecondary">
                     {s.description}
                   </Typography>
 
@@ -303,7 +303,7 @@ export default function PdfImpositionClient() {
                     <Typography variant="body2" sx={{ fontWeight: 600 }}>
                       {dragging ? s.dropActive : s.dropTitle}
                     </Typography>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" color="textSecondary">
                       {s.dropHint}
                     </Typography>
                   </Box>
@@ -313,7 +313,7 @@ export default function PdfImpositionClient() {
                       {s.filesTitle}
                     </Typography>
                     {files.length === 0 ? (
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" color="textSecondary">
                         {s.noFiles}
                       </Typography>
                     ) : (
@@ -386,7 +386,7 @@ export default function PdfImpositionClient() {
                               <Typography variant="body2" sx={{ fontWeight: 600 }}>
                                 {option.label}
                               </Typography>
-                              <Typography variant="caption" color="text.secondary">
+                              <Typography variant="caption" color="textSecondary">
                                 {option.hint}
                               </Typography>
                             </Box>
@@ -447,7 +447,7 @@ export default function PdfImpositionClient() {
                         label={<Typography variant="body2">{s.splitNone}</Typography>}
                       />
                     </RadioGroup>
-                    <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5 }}>
+                    <Typography variant="caption" color="textSecondary" sx={{ mt: 0.5 }}>
                       {splitDisabled ? s.splitDisabled : s.splitHint}
                     </Typography>
                   </FormControl>
@@ -503,7 +503,7 @@ export default function PdfImpositionClient() {
                 </Typography>
                 <Box sx={{ maxHeight: 760, overflowY: "auto", pr: 0.5 }}>
                   {preview.kind === "empty" ? (
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" color="textSecondary">
                       {s.previewEmpty}
                     </Typography>
                   ) : preview.kind === "message" ? (
@@ -535,7 +535,7 @@ function PlanPreview({ entry, volumes, note }: { entry: FileEntry; volumes: Volu
 
   return (
     <Stack spacing={2.5}>
-      <Typography variant="body2" color="text.secondary">
+      <Typography variant="body2" color="textSecondary">
         {s.summary({ name: entry.name, pages: entry.pages ?? 0, blanks, volumes: volumes.length, sheets, note })}
       </Typography>
       {volumes.map((volume) => (
@@ -544,7 +544,7 @@ function PlanPreview({ entry, volumes, note }: { entry: FileEntry; volumes: Volu
             <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
               {volumes.length > 1 ? s.volume(volume.index) : s.all}
             </Typography>
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               {s.volumeRange(volume.first, volume.last, volume.sides.length / 2)}
             </Typography>
           </Stack>
@@ -603,7 +603,7 @@ function SideRow({ tag, pair, translations: s }: { tag: string; pair: [Slot, Slo
   const theme = useTheme();
   return (
     <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-      <Typography variant="caption" color="text.secondary" sx={{ width: 24, flexShrink: 0 }}>
+      <Typography variant="caption" color="textSecondary" sx={{ width: 24, flexShrink: 0 }}>
         {tag}
       </Typography>
       <Box sx={{ display: "flex", gap: 0.5, flex: 1 }}>

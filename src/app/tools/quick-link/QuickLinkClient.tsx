@@ -383,7 +383,7 @@ function AccountView({ auth }: { auth: ReturnType<typeof useAuth> }) {
         {authIsLoading ? (
           <Stack spacing={2} sx={{ py: 8, alignItems: "center" }}>
             <CircularProgress />
-            <Typography color="text.secondary">{copy.loading}</Typography>
+            <Typography color="textSecondary">{copy.loading}</Typography>
           </Stack>
         ) : !isAuthenticated ? (
           <Card elevation={0} sx={{ maxWidth: 560, mx: "auto", border: 1, borderColor: "divider", borderRadius: 2.5 }}>
@@ -392,7 +392,7 @@ function AccountView({ auth }: { auth: ReturnType<typeof useAuth> }) {
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
                 {copy.loginTitle}
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5 }}>
+              <Typography variant="body2" color="textSecondary" sx={{ mb: 2.5 }}>
                 {copy.loginDescription}
               </Typography>
               <Stack direction={{ xs: "column", sm: "row" }} spacing={1} sx={{ justifyContent: "center" }}>
@@ -417,7 +417,7 @@ function AccountView({ auth }: { auth: ReturnType<typeof useAuth> }) {
               {loading ? (
                 <Stack direction="row" spacing={1.5} sx={{ py: 3, alignItems: "center" }}>
                   <CircularProgress size={20} />
-                  <Typography variant="body2" color="text.secondary">{copy.loading}</Typography>
+                  <Typography variant="body2" color="textSecondary">{copy.loading}</Typography>
                 </Stack>
               ) : links.length === 0 ? (
                 <Alert severity="info">{copy.empty}</Alert>
@@ -445,13 +445,13 @@ function AccountView({ auth }: { auth: ReturnType<typeof useAuth> }) {
                               <MuiLink href={url} target="_blank" rel="noopener noreferrer" sx={{ display: "block", overflow: "hidden", fontWeight: 700, textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                                 {quickLink.shortName}
                               </MuiLink>
-                              <Typography variant="caption" color="text.secondary">{formatDate(quickLink.createdAt, locale)}</Typography>
+                              <Typography variant="caption" color="textSecondary">{formatDate(quickLink.createdAt, locale)}</Typography>
                             </TableCell>
                             <TableCell sx={{ minWidth: 0 }}>
-                              <MuiLink href={quickLink.targetUrl} target="_blank" rel="noopener noreferrer" color="text.primary" sx={{ display: "block", overflow: "hidden", fontSize: "0.8125rem", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                              <MuiLink href={quickLink.targetUrl} target="_blank" rel="noopener noreferrer" color="textPrimary" sx={{ display: "block", overflow: "hidden", fontSize: "0.8125rem", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                                 {quickLink.targetUrl}
                               </MuiLink>
-                              <Typography variant="caption" color="text.secondary" title={quickLink.note ?? undefined} sx={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                              <Typography variant="caption" color="textSecondary" title={quickLink.note ?? undefined} sx={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                                 {quickLink.note || copy.noNote}
                               </Typography>
                             </TableCell>

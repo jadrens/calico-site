@@ -388,7 +388,7 @@ export default function DnsLeakClient() {
       return (
         <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
           <CircularProgress size={12} />
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" color="textSecondary">
             Geo...
           </Typography>
         </Box>
@@ -396,7 +396,7 @@ export default function DnsLeakClient() {
     }
     if (row.geoError || !row.geoData) {
       return (
-        <Typography variant="caption" color="text.disabled">
+        <Typography variant="caption" color="textDisabled">
           —
         </Typography>
       );
@@ -472,7 +472,7 @@ export default function DnsLeakClient() {
                 </Typography>
                 <Typography
                   variant="body2"
-                  color="text.secondary"
+                  color="textSecondary"
                   sx={{ mb: 2 }}
                 >
                   {t.tools.dnsLeak.sendingProbesDesc}
@@ -484,7 +484,7 @@ export default function DnsLeakClient() {
               <Box>
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
                   {!allDone && <CircularProgress size={18} />}
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" color="textSecondary">
                     {t.tools.dnsLeak.elapsed((elapsedMs / 1000).toFixed(1))}
                   </Typography>
                 </Box>
@@ -526,7 +526,7 @@ export default function DnsLeakClient() {
                                 ? t.tools.dnsLeak.inconclusive
                                 : t.tools.dnsLeak.noLeak}
                           </Typography>
-                          <Typography variant="body2" color="text.secondary">
+                          <Typography variant="body2" color="textSecondary">
                             {hasLeak
                               ? t.tools.dnsLeak.leakDetectedDesc(allCountries.length)
                               : inconclusive
@@ -692,7 +692,7 @@ export default function DnsLeakClient() {
                                       {q.client_ip}
                                     </Typography>
                                   ) : (
-                                    <Typography variant="caption" color="text.disabled">—</Typography>
+                                    <Typography variant="caption" color="textDisabled">—</Typography>
                                   )}
                                 </TableCell>
                                 {hasEdns && (
@@ -712,7 +712,7 @@ export default function DnsLeakClient() {
                                           />
                                         </Tooltip>
                                       ) : (
-                                        <Typography variant="caption" color="text.disabled">—</Typography>
+                                        <Typography variant="caption" color="textDisabled">—</Typography>
                                       )}
                                     </TableCell>
                                     <TableCell sx={{ fontFamily: "var(--font-jetbrains-mono), monospace", fontSize: "0.75rem", maxWidth: 140 }}>
@@ -723,7 +723,7 @@ export default function DnsLeakClient() {
                                           {q.edns_subnet}
                                         </Typography>
                                       ) : (
-                                        <Typography variant="caption" color="text.disabled">—</Typography>
+                                        <Typography variant="caption" color="textDisabled">—</Typography>
                                       )}
                                     </TableCell>
                                   </>
@@ -801,7 +801,7 @@ export default function DnsLeakClient() {
           </Box>
         )}
         {geoDrawerRow && !geoDrawerData && (
-          <Typography variant="body2" color="text.secondary" sx={{ textAlign: "center", py: 2 }}>
+          <Typography variant="body2" color="textSecondary" sx={{ textAlign: "center", py: 2 }}>
             No geo data available for this IP.
           </Typography>
         )}

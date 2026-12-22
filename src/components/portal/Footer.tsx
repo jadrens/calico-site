@@ -43,7 +43,7 @@ export default function Footer() {
             "&:hover": { transform: "scale(1.2)" },
           }}
         />
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           &copy; {year} {t.footer.copyright}
         </Typography>
         <Box

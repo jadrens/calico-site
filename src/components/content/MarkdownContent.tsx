@@ -18,6 +18,17 @@ import React from "react";
 import { blogMarkdownSchema } from "./markdown-sanitize";
 import { findActiveHeading } from "./reading/active-heading";
 
+/** Matches scroll-margin-top on headings: navbar height plus a gap. */
+const HEADING_OFFSET = 80;
+
+function decodeHash(hash: string): string {
+  try {
+    return decodeURIComponent(hash.slice(1));
+  } catch {
+    return hash.slice(1);
+  }
+}
+
 interface MarkdownContentProps {
   content: string;
 }
@@ -76,7 +87,6 @@ function HeadingWithAnchor({
           position: "relative",
           maxWidth: "100%",
           overflow: "hidden",
-          wordBreak: "break-all",
           overflowWrap: "anywhere",
           display: "inline-flex",
           alignItems: "center",
@@ -126,7 +136,17 @@ function MarkdownContent({ content }: MarkdownContentProps) {
     let frame: number | null = null;
     const updateActiveHeading = () => {
       frame = null;
-      setActiveHeadingId(findActiveHeading(headingEls, window.innerHeight * 0.3));
+      // A short section at the end of the page cannot reach the top. Keep it active if it was the jump target.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom && window.location.hash) {
+        const target = headingEls.find((el) => el.id === decodeHash(window.location.hash));
+        const top = target?.getBoundingClientRect().top ?? -1;
+        if (target && top >= 0 && top < window.innerHeight) {
+          setActiveHeadingId(target.id);
+          return;
+        }
+      }
+      setActiveHeadingId(findActiveHeading(headingEls, HEADING_OFFSET + 16));
     };
     const scheduleUpdate = () => {
       if (frame === null) frame = requestAnimationFrame(updateActiveHeading);
@@ -150,12 +170,7 @@ function MarkdownContent({ content }: MarkdownContentProps) {
     const hash = window.location.hash;
     if (!hash || headings.length === 0) return;
 
-    let targetId: string;
-    try {
-      targetId = decodeURIComponent(hash.slice(1));
-    } catch {
-      return;
-    }
+    const targetId = decodeHash(hash);
     const flatten = (hs: typeof headings): typeof headings =>
       hs.flatMap((h) => [h, ...flatten(h.children)]);
     const match = flatten(headings).find((h) => h.id === targetId);
@@ -167,7 +182,7 @@ function MarkdownContent({ content }: MarkdownContentProps) {
     const tryScroll = () => {
       const element = document.getElementById(match.id);
       if (element) {
-        element.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+        element.scrollIntoView({ behavior: "instant", block: "start" });
         setActiveHeadingId(match.id);
       } else if (attempts < maxAttempts) {
         attempts++;
@@ -213,6 +228,7 @@ function MarkdownContent({ content }: MarkdownContentProps) {
           transition: 'all 0.3s ease',
         },
         "& p": { mb: 2, mx: { xs: 3, sm: 2 }, lineHeight: 1.7, color: "text.secondary" },
+        "& :is(p, li, td) a": { textDecoration: "underline", textDecorationThickness: "1px", textUnderlineOffset: "3px" },
         "& ul, & ol": { mb: 2, pl: 4, mx: { xs: 3, sm: 2 } },
         "& li": { mb: 0.5 },
         "& blockquote": {

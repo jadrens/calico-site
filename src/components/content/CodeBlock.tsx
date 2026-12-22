@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
-import { Box, IconButton, Tooltip, Typography } from "@mui/material";
+import { Box, Button, IconButton, Tooltip, Typography } from "@mui/material";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import CheckIcon from "@mui/icons-material/Check";
 import { useI18n } from "@lib/i18n/content";
@@ -22,6 +22,9 @@ mdiCodeJson,
 import {Icon} from "@mdi/react"
 import ShellHighlighter from "./ShellHighlighter";
 import { useTheme } from "@theme/ThemeProvider";
+
+/** Longer blocks start with a limited height and can be expanded. */
+const COLLAPSE_LINES = 24;
 
 interface CodeBlockProps {
   children: React.ReactNode;
@@ -102,6 +105,7 @@ const languageIcons: Record<string, string> = {
 
 export default function CodeBlock({ children, className }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const { theme } = useTheme();
   const isDark = theme === "dark";
   const { t } = useI18n();
@@ -126,6 +130,9 @@ export default function CodeBlock({ children, className }: CodeBlockProps) {
 
 
   const codeText = useMemo(() => extractText(children), [children]);
+
+  const lineCount = codeText.trimEnd().split("\n").length;
+  const collapsible = lineCount > COLLAPSE_LINES;
 
   const highlightedChildren = useMemo(() => {
     const isShell = ["bash", "sh", "shell", "zsh", "console", "terminal"].includes(language);
@@ -276,6 +283,7 @@ export default function CodeBlock({ children, className }: CodeBlockProps) {
           <IconButton
             onClick={() => { void handleCopy(); }}
             size="small"
+            aria-label={copied ? t.codeBlock.copied : t.codeBlock.copy}
             sx={{
               color: "var(--code-muted)",
               p: 0.5,
@@ -297,7 +305,7 @@ export default function CodeBlock({ children, className }: CodeBlockProps) {
         sx={{
           display: "flex",
           overflow: "auto",
-          maxHeight: "500px"
+          maxHeight: expanded ? undefined : "500px",
         }}
       >
         {/* line numbers */}
@@ -372,6 +380,17 @@ export default function CodeBlock({ children, className }: CodeBlockProps) {
           {highlightedChildren}
         </Box>
       </Box>
+      {collapsible && (
+        <Button
+          fullWidth
+          size="small"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((value) => !value)}
+          sx={{ borderRadius: 0, borderTop: 1, borderColor: "var(--code-border)", textTransform: "none" }}
+        >
+          {expanded ? t.codeBlock.collapse : t.codeBlock.expand.replace("{lines}", String(lineCount))}
+        </Button>
+      )}
     </Box>
   );
 }

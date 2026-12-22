@@ -66,7 +66,7 @@ export default function LoginClient({ nextPath }: { nextPath: string }) {
       description={copy.description}
       icon={<LoginRoundedIcon fontSize="large" />}
       footer={
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {copy.noAccount}{" "}
           <MuiLink href="/register" sx={{ fontWeight: 700 }}>
             {copy.register}

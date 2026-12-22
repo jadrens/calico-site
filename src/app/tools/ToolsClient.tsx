@@ -299,7 +299,7 @@ export default function ToolsClient() {
             ))}
           </Box>
           <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 2, minHeight: 28 }}>
-            <Typography variant="body2" color="text.secondary" aria-live="polite">
+            <Typography variant="body2" color="textSecondary" aria-live="polite">
               {t.tools.resultCount(visibleTools.length)}
             </Typography>
             {hasFilters && (
@@ -379,7 +379,7 @@ export default function ToolsClient() {
                         </Typography>
                       </Box>
                     )}
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" color="textSecondary">
                       {tool.description}
                     </Typography>
                   </Box>
@@ -389,7 +389,7 @@ export default function ToolsClient() {
           </Box>
           {visibleTools.length === 0 && (
             <Box sx={{ textAlign: "center", py: 7, px: 2 }}>
-              <Typography color="text.secondary">{t.tools.noToolsFound}</Typography>
+              <Typography color="textSecondary">{t.tools.noToolsFound}</Typography>
               <Button sx={{ mt: 1 }} onClick={() => { setQuery(""); setCategory("all"); }}>
                 {t.tools.clearFilters}
               </Button>

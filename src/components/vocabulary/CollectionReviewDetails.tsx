@@ -11,7 +11,7 @@ export default function CollectionReviewDetails({ item, locale }: { item: Vocabu
   const zh = locale === "zh", review = item.review;
   const correct = item.correctCount || 0, wrong = item.wrongCount || 0;
   const percent = (value: number) => `${Math.round(value * 100)}%`;
-  const metric = (label: string, value: string, hint?: string) => <Box key={label} sx={{ minWidth: 0 }}><Typography component="dt" variant="caption" color="text.secondary">{label}</Typography><Tooltip title={hint || ""}><Typography component="dd" variant="body2" sx={{ m: 0, overflowWrap: "anywhere" }}>{value}</Typography></Tooltip></Box>;
+  const metric = (label: string, value: string, hint?: string) => <Box key={label} sx={{ minWidth: 0 }}><Typography component="dt" variant="caption" color="textSecondary">{label}</Typography><Tooltip title={hint || ""}><Typography component="dd" variant="body2" sx={{ m: 0, overflowWrap: "anywhere" }}>{value}</Typography></Tooltip></Box>;
   return <Stack spacing={1} sx={{ mt: 1.25 }}>
     <Stack direction="row" spacing={.75} useFlexGap sx={{ flexWrap: "wrap" }}>
       {review && <Chip size="small" color={review.status === "due" ? "warning" : review.status === "new" ? "info" : "default"} label={review.status === "due" ? (zh ? "待复习" : "Due for review") : review.status === "new" ? (zh ? "尚未作答" : "Not reviewed") : (zh ? "未到复习时间" : "Scheduled")} />}
@@ -35,8 +35,8 @@ export default function CollectionReviewDetails({ item, locale }: { item: Vocabu
           {metric(zh ? "加入收藏时间" : "Added to collection", reviewDate(review.addedAt, locale))}
           {metric(zh ? "估计时间" : "Estimated at", reviewDate(review.calculatedAt, locale))}
         </Box>
-        <Typography variant="caption" color="text.secondary" component="p">{zh ? "正确／错误来自已同步作答；展示次数不代表答对。记忆概率、稳定性和难度由 FSRS 估计，并非实际正确率。稳定性表示预计记忆保持率降至约 90% 所需的天数；难度越高越难记住。遗忘回退指已进入复习阶段后再次忘记，与累计错误次数不同。" : "Correct and wrong counts reflect synced answers; seeing a word is not a correct answer. FSRS estimates recall, stability and difficulty. Stability is the time in days for predicted recall to fall to about 90%; higher difficulty means harder to remember. Lapses count forgetting after reaching the review stage, rather than all wrong answers."}</Typography>
-        {review.estimated && <Typography variant="caption" color="text.secondary" component="p" sx={{ mt: .75 }}>{zh ? "历史数据缺少完整作答时间，上述记忆指标为保守初始估计；后续将随真实复习记录更新。" : "Legacy data lacks a complete review timeline. These are conservative initial estimates that will update with new reviews."}</Typography>}
+        <Typography variant="caption" color="textSecondary" component="p">{zh ? "正确／错误来自已同步作答；展示次数不代表答对。记忆概率、稳定性和难度由 FSRS 估计，并非实际正确率。稳定性表示预计记忆保持率降至约 90% 所需的天数；难度越高越难记住。遗忘回退指已进入复习阶段后再次忘记，与累计错误次数不同。" : "Correct and wrong counts reflect synced answers; seeing a word is not a correct answer. FSRS estimates recall, stability and difficulty. Stability is the time in days for predicted recall to fall to about 90%; higher difficulty means harder to remember. Lapses count forgetting after reaching the review stage, rather than all wrong answers."}</Typography>
+        {review.estimated && <Typography variant="caption" color="textSecondary" component="p" sx={{ mt: .75 }}>{zh ? "历史数据缺少完整作答时间，上述记忆指标为保守初始估计；后续将随真实复习记录更新。" : "Legacy data lacks a complete review timeline. These are conservative initial estimates that will update with new reviews."}</Typography>}
       </Box>
     </>}
   </Stack>;

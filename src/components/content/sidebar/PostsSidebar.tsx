@@ -10,7 +10,6 @@ import { PostMeta } from "@lib/publishing/search-index";
 import { Locale } from "@lib/publishing/posts";
 import { tocDesktopWidth } from "@config/publishing/toc";
 
-const NAV_HEIGHT = 64;
 const ANIM_DURATION = 300; // ms, must match CSS transition
 
 type Phase = "closed" | "entering" | "open" | "exiting";
@@ -26,7 +25,6 @@ interface PostsSidebarProps {
 export default function PostsSidebar({ posts, currentSlug, locale, open, onToggle }: PostsSidebarProps) {
   const { t } = useI18n();
   const [phase, setPhase] = useState<Phase>(open ? "entering" : "closed");
-  const [navVisible, setNavVisible] = useState(true);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => () => {
@@ -40,17 +38,6 @@ export default function PostsSidebar({ posts, currentSlug, locale, open, onToggl
       return () => cancelAnimationFrame(raf);
     }
   }, [phase]);
-
-  // Topbar scroll avoidance
-  useEffect(() => {
-    const handleScroll = () => {
-      setNavVisible(window.scrollY <= NAV_HEIGHT);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const handleClose = useCallback(() => {
     if (closeTimerRef.current) return;
@@ -104,8 +91,8 @@ export default function PostsSidebar({ posts, currentSlug, locale, open, onToggl
         width: tocDesktopWidth,
         flexShrink: 0,
         position: "sticky",
-        top: navVisible ? 80 : 16,
-        maxHeight: navVisible ? "calc(100vh - 96px)" : "calc(100vh - 32px)",
+        top: 80,
+        maxHeight: "calc(100vh - 96px)",
         display: { xs: "none", xl: "flex" },
         flexDirection: "column",
         bgcolor: alpha(theme.palette.background.paper, 0.75),
@@ -115,7 +102,7 @@ export default function PostsSidebar({ posts, currentSlug, locale, open, onToggl
         boxShadow: theme.shadows[4],
         overflow: "hidden",
         transform: slideIn ? "translateX(0)" : "translateX(-100%)",
-        transition: `transform ${ANIM_DURATION}ms ease-out, top 0.2s, max-height 0.2s`,
+        transition: `transform ${ANIM_DURATION}ms ease-out`,
       })}
     >
       {/* Header */}
@@ -163,7 +150,7 @@ export default function PostsSidebar({ posts, currentSlug, locale, open, onToggl
                   </Typography>
                 }
                 secondary={
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" color="textSecondary">
                     {post.date.split('T')[0]}
                   </Typography>
                 }

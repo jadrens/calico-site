@@ -484,13 +484,13 @@ function AccountView({ auth }: { auth: ReturnType<typeof useAuth> }) {
       <ShowNavbarLoginStatus />
       <Box component="main" sx={{ flex: 1, width: "100%", maxWidth: 920, mx: "auto", px: 2, py: 6 }}>
         {authLoading ? (
-          <Stack spacing={2} sx={{ py: 8, alignItems: "center" }}><CircularProgress /><Typography color="text.secondary">{copy.loading}</Typography></Stack>
+          <Stack spacing={2} sx={{ py: 8, alignItems: "center" }}><CircularProgress /><Typography color="textSecondary">{copy.loading}</Typography></Stack>
         ) : !isAuthenticated ? (
           <Card elevation={0} sx={{ maxWidth: 560, mx: "auto", border: 1, borderColor: "divider", borderRadius: 2.5 }}>
             <CardContent sx={{ p: 4, textAlign: "center" }}>
               <LoginRoundedIcon color="primary" sx={{ fontSize: 42, mb: 1.5 }} />
               <Typography variant="h6" sx={{ fontWeight: 700 }}>{copy.loginTitle}</Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 1, mb: 2.5 }}>{copy.loginDescription}</Typography>
+              <Typography variant="body2" color="textSecondary" sx={{ mt: 1, mb: 2.5 }}>{copy.loginDescription}</Typography>
               <Stack direction={{ xs: "column", sm: "row" }} spacing={1} sx={{ justifyContent: "center" }}>
                 <Button component={Link} href="/login?next=%2Ftools%2Freminder" variant="contained">{copy.login}</Button>
                 <Button component={Link} href="/register" variant="outlined">{copy.register}</Button>
@@ -519,10 +519,10 @@ function AccountView({ auth }: { auth: ReturnType<typeof useAuth> }) {
                             <Typography variant="body2" sx={{ mt: 1, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{reminder.note}</Typography>
                             <Stack direction={{ xs: "column", sm: "row" }} spacing={{ xs: 0.25, sm: 2 }} sx={{ mt: 1.5 }}>
                               {reminder.nextRemindAt ? <Typography variant="caption" color={isDueSoon(reminder, refreshedAt) ? "error.main" : "text.secondary"} sx={{ fontWeight: isDueSoon(reminder, refreshedAt) ? 700 : undefined }}>{copy.nextAt}: {formatDate(reminder.nextRemindAt, locale)}</Typography> : null}
-                              <Typography variant="caption" color="text.secondary">{copy.lastSentAt}: {reminder.lastSentAt ? formatDate(reminder.lastSentAt, locale) : copy.neverSent}</Typography>
+                              <Typography variant="caption" color="textSecondary">{copy.lastSentAt}: {reminder.lastSentAt ? formatDate(reminder.lastSentAt, locale) : copy.neverSent}</Typography>
                             </Stack>
-                            {isDueSoon(reminder, refreshedAt) ? <Typography variant="caption" color="error.main" sx={{ display: "block", fontWeight: 700, mt: 0.5 }}>{copy.dueSoon}</Typography> : null}
-                            {reminder.lastDeliveryStatus === "rate_limited" ? <Typography variant="caption" color="warning.main" sx={{ display: "block", mt: 0.5 }}>{copy.rateLimited}</Typography> : null}
+                            {isDueSoon(reminder, refreshedAt) ? <Typography variant="caption" color="error" sx={{ display: "block", fontWeight: 700, mt: 0.5 }}>{copy.dueSoon}</Typography> : null}
+                            {reminder.lastDeliveryStatus === "rate_limited" ? <Typography variant="caption" color="warning" sx={{ display: "block", mt: 0.5 }}>{copy.rateLimited}</Typography> : null}
                           </Box>
                           <Stack direction="row">
                             {reminder.scheduleType !== "never" && reminder.status !== "completed" ? <Tooltip title={reminder.status === "active" ? copy.pause : copy.resume}><IconButton disabled={mutationPending} aria-label={reminder.status === "active" ? copy.pause : copy.resume} onClick={() => void setReminderStatus(reminder)}>{reminder.status === "active" ? <PauseRoundedIcon /> : <PlayArrowRoundedIcon />}</IconButton></Tooltip> : null}
@@ -543,14 +543,14 @@ function AccountView({ auth }: { auth: ReturnType<typeof useAuth> }) {
               <Button startIcon={<HistoryRoundedIcon />} onClick={() => void toggleAudit()}>{auditOpen ? copy.hideAudit : copy.showAudit}</Button>
               <Collapse in={auditOpen} unmountOnExit>
                 <Stack spacing={1.5} sx={{ mt: 1.5 }}>
-                  <Box><Typography variant="subtitle1" sx={{ fontWeight: 700 }}>{copy.auditTitle}</Typography><Typography variant="body2" color="text.secondary">{copy.auditDescription}</Typography></Box>
+                  <Box><Typography variant="subtitle1" sx={{ fontWeight: 700 }}>{copy.auditTitle}</Typography><Typography variant="body2" color="textSecondary">{copy.auditDescription}</Typography></Box>
                   {auditError ? <Alert severity="error" onClose={() => setAuditError(null)}>{auditError}</Alert> : null}
                   {auditLoading ? <CircularProgress size={22} /> : audits.length === 0 ? (!auditError ? <Alert severity="info">{copy.auditEmpty}</Alert> : null) : audits.map((audit) => (
                     <Card key={audit.auditId} elevation={0} sx={{ border: 1, borderColor: "divider", borderRadius: 2 }}><CardContent sx={{ p: 2 }}>
                       <Stack direction="row" spacing={2} sx={{ justifyContent: "space-between" }}><Typography sx={{ fontWeight: 700 }}>{audit.subject}</Typography><Chip size="small" color={audit.status === "sent" ? "success" : audit.status === "failed" ? "error" : "warning"} label={audit.status === "sent" ? copy.auditSent : audit.status === "failed" ? copy.auditFailed : copy.auditPending} /></Stack>
-                      <Typography variant="caption" color="text.secondary">{copy.auditRecipient}: {audit.recipientEmail} · {copy.auditCreated}: {formatDate(audit.createdAt, locale)}</Typography>
+                      <Typography variant="caption" color="textSecondary">{copy.auditRecipient}: {audit.recipientEmail} · {copy.auditCreated}: {formatDate(audit.createdAt, locale)}</Typography>
                       <Typography variant="body2" sx={{ mt: 1.25, p: 1.5, bgcolor: "action.hover", borderRadius: 1, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{audit.bodyText}</Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1, overflowWrap: "anywhere" }}>{copy.auditHash}: {audit.contentSha256}</Typography>
+                      <Typography variant="caption" color="textSecondary" sx={{ display: "block", mt: 1, overflowWrap: "anywhere" }}>{copy.auditHash}: {audit.contentSha256}</Typography>
                       {audit.failureMessage ? <Alert severity="error" sx={{ mt: 1 }}>{audit.failureMessage}</Alert> : null}
                     </CardContent></Card>
                   ))}
@@ -620,7 +620,7 @@ function AccountView({ auth }: { auth: ReturnType<typeof useAuth> }) {
           <DialogContent sx={{ pointerEvents: mutationPending ? "none" : undefined }}>
             <fieldset disabled={mutationPending} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
             <Stack spacing={1.5} sx={{ pt: 1 }}>
-              <Typography variant="body2" color="text.secondary">{copy.editScheduleDescription}</Typography>
+              <Typography variant="body2" color="textSecondary">{copy.editScheduleDescription}</Typography>
               {scheduleError ? <Alert severity="error" onClose={() => setScheduleError(null)}>{scheduleError}</Alert> : null}
               <FormControl fullWidth>
                 <InputLabel>{copy.scheduleType}</InputLabel>

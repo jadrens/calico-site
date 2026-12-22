@@ -192,7 +192,7 @@ export default function RegisterClient() {
       description={copy.description}
       icon={<PersonAddAlt1RoundedIcon fontSize="large" />}
       footer={
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {copy.existingAccount}{" "}
           <MuiLink href="/login" sx={{ fontWeight: 700 }}>
             {copy.login}

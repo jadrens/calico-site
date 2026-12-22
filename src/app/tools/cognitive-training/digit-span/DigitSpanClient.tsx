@@ -477,7 +477,7 @@ export default function DigitSpanClient() {
             <Typography variant="h4" sx={{ fontWeight: 750, lineHeight: 1.2 }}>
               {copy.title}
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
+            <Typography variant="body2" color="textSecondary" sx={{ mt: 0.75 }}>
               {copy.subtitle}
             </Typography>
           </Box>
@@ -580,7 +580,7 @@ export default function DigitSpanClient() {
                         <ToggleButton value="post">{copy.settings.postCue}</ToggleButton>
                         <ToggleButton value="pre">{copy.settings.preCue}</ToggleButton>
                       </ToggleButtonGroup>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
+                      <Typography variant="caption" color="textSecondary" sx={{ display: "block", mt: 0.5 }}>
                         {settings.cueTiming === "post" ? copy.settings.postCueHelp : copy.settings.preCueHelp}
                       </Typography>
                     </Box>
@@ -732,7 +732,7 @@ export default function DigitSpanClient() {
                   >
                     {copy.stage.start}
                   </Button>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" color="textSecondary">
                     {copy.stage.startShortcut}
                   </Typography>
                 </Stack>
@@ -747,12 +747,12 @@ export default function DigitSpanClient() {
                         label={activeRuleCopy.name}
                         sx={{ fontWeight: 750, fontSize: "0.9rem", px: 1 }}
                       />
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" color="textSecondary">
                         {activeRuleCopy.instruction}
                       </Typography>
                     </Stack>
                   ) : (
-                    <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>
+                    <Typography variant="body2" color="textSecondary" sx={{ fontWeight: 600 }}>
                       {copy.stage.memorizeNotice}
                     </Typography>
                   )}
@@ -846,7 +846,7 @@ export default function DigitSpanClient() {
                           />
                         ))}
                       </Stack>
-                      <Typography variant="caption" color="text.secondary" sx={{ fontVariantNumeric: "tabular-nums" }}>
+                      <Typography variant="caption" color="textSecondary" sx={{ fontVariantNumeric: "tabular-nums" }}>
                         {copy.stage.progressLabel(Math.max(0, activeIndex + 1), sequence.length)}
                       </Typography>
                     </Stack>
@@ -884,7 +884,7 @@ export default function DigitSpanClient() {
                     <Typography variant="h5" sx={{ fontWeight: 800, mt: 0.25 }}>
                       {activeRuleCopy.name}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25 }}>
+                    <Typography variant="body2" color="textSecondary" sx={{ mt: 0.25 }}>
                       {activeRuleCopy.instruction}
                     </Typography>
                   </Box>
@@ -1034,7 +1034,7 @@ export default function DigitSpanClient() {
                     </Button>
                   </Stack>
 
-                  <Typography variant="caption" color="text.secondary" sx={{ textAlign: "center" }}>
+                  <Typography variant="caption" color="textSecondary" sx={{ textAlign: "center" }}>
                     {copy.stage.keyboardHint}
                   </Typography>
                 </Stack>
@@ -1126,7 +1126,7 @@ export default function DigitSpanClient() {
                     </Button>
                   </Stack>
 
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" color="textSecondary">
                     {copy.stage.nextShortcut}
                   </Typography>
                 </Stack>
@@ -1159,7 +1159,7 @@ export default function DigitSpanClient() {
               </Stack>
 
               {history.length === 0 ? (
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" color="textSecondary">
                   {copy.history.empty}
                 </Typography>
               ) : (
@@ -1195,7 +1195,7 @@ export default function DigitSpanClient() {
                           {item.sequence.join(" ")} → {item.expected.join(" ")}
                         </Typography>
                       </Stack>
-                      <Typography variant="caption" color="text.secondary" sx={{ fontVariantNumeric: "tabular-nums" }}>
+                      <Typography variant="caption" color="textSecondary" sx={{ fontVariantNumeric: "tabular-nums" }}>
                         {formatSeconds(item.elapsedMs)}
                       </Typography>
                     </Stack>
@@ -1241,11 +1241,11 @@ function SequenceRow({
         gap: 1,
       }}
     >
-      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, minWidth: 96 }}>
+      <Typography variant="caption" color="textSecondary" sx={{ fontWeight: 700, minWidth: 96 }}>
         {label}
       </Typography>
       {digits.length === 0 ? (
-        <Typography variant="body1" color="text.secondary" sx={{ fontWeight: 700 }}>
+        <Typography variant="body1" color="textSecondary" sx={{ fontWeight: 700 }}>
           {emptyLabel}
         </Typography>
       ) : (

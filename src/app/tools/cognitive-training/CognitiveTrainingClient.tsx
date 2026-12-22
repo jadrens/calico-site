@@ -101,7 +101,7 @@ export default function CognitiveTrainingClient() {
               <Typography variant="h4" sx={{ fontWeight: 750, lineHeight: 1.2 }}>
                 {copy.title}
               </Typography>
-              <Typography variant="body1" color="text.secondary" sx={{ mt: 0.5 }}>
+              <Typography variant="body1" color="textSecondary" sx={{ mt: 0.5 }}>
                 {copy.subtitle}
               </Typography>
             </Box>
@@ -165,7 +165,7 @@ export default function CognitiveTrainingClient() {
                       <Typography variant="h6" sx={{ fontWeight: 650 }}>
                         {exercise.title}
                       </Typography>
-                      <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75, lineHeight: 1.6 }}>
+                      <Typography variant="body2" color="textSecondary" sx={{ mt: 0.75, lineHeight: 1.6 }}>
                         {exercise.description}
                       </Typography>
                     </Box>

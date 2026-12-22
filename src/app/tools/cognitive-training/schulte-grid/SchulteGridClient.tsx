@@ -226,7 +226,7 @@ export default function SchulteGridClient() {
 
           <Box sx={{ mb: 2.5 }}>
             <Typography variant="h4" sx={{ fontWeight: 750, lineHeight: 1.2 }}>{copy.title}</Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>{copy.subtitle}</Typography>
+            <Typography variant="body2" color="textSecondary" sx={{ mt: 0.75 }}>{copy.subtitle}</Typography>
           </Box>
 
           <Box sx={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 1.25, mb: 2 }}>

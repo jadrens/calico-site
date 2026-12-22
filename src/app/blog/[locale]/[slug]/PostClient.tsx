@@ -256,7 +256,7 @@ function PostContent({ post, views, slug, incrementView, locale, allPosts, title
                         '&:hover': { borderColor: 'primary.main', bgcolor: alpha(theme.palette.primary.main, 0.06), color: 'text.primary' },
                       }}
                     >
-                      <Typography variant="caption" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 0.5, fontWeight: 600 }}>
+                      <Typography variant="caption" color="textSecondary" sx={{ display: 'flex', alignItems: 'center', gap: 0.5, fontWeight: 600 }}>
                         <ArrowBackIcon sx={{ fontSize: 14 }} />
                         {t.blog.prevPost}
                       </Typography>
@@ -288,7 +288,7 @@ function PostContent({ post, views, slug, incrementView, locale, allPosts, title
                         '&:hover': { borderColor: 'primary.main', bgcolor: alpha(theme.palette.primary.main, 0.06), color: 'text.primary' },
                       }}
                     >
-                      <Typography variant="caption" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 0.5, fontWeight: 600 }}>
+                      <Typography variant="caption" color="textSecondary" sx={{ display: 'flex', alignItems: 'center', gap: 0.5, fontWeight: 600 }}>
                         {t.blog.nextPost}
                         <ArrowForwardIcon sx={{ fontSize: 14 }} />
                       </Typography>

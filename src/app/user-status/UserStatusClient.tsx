@@ -48,7 +48,7 @@ export default function UserStatusClient() {
           <Typography variant="h4" sx={{ fontWeight: 700 }}>
             {copy.title}
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             {copy.description}
           </Typography>
         </Stack>
@@ -62,20 +62,20 @@ export default function UserStatusClient() {
             <CardContent sx={{ p: { xs: 2.5, sm: 3 } }}>
               <Stack spacing={2}>
                 <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
-                  <Typography color="text.secondary">{copy.nickname}</Typography>
+                  <Typography color="textSecondary">{copy.nickname}</Typography>
                   <Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>{user.nickname}</Typography>
                 </Box>
                 <Divider />
                 <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
-                  <Typography color="text.secondary">{copy.email}</Typography>
+                  <Typography color="textSecondary">{copy.email}</Typography>
                   <Typography sx={{ overflowWrap: "anywhere", textAlign: "right" }}>{user.email}</Typography>
                 </Box>
                 <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
-                  <Typography color="text.secondary">{copy.phone}</Typography>
+                  <Typography color="textSecondary">{copy.phone}</Typography>
                   <Typography>{user.phone ?? copy.noPhone}</Typography>
                 </Box>
                 <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
-                  <Typography color="text.secondary">{copy.registeredAt}</Typography>
+                  <Typography color="textSecondary">{copy.registeredAt}</Typography>
                   <Typography>
                     {new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-US", {
                       year: "numeric",
@@ -87,7 +87,7 @@ export default function UserStatusClient() {
                   </Typography>
                 </Box>
                 <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2, alignItems: "center" }}>
-                  <Typography color="text.secondary">{copy.accountStatus}</Typography>
+                  <Typography color="textSecondary">{copy.accountStatus}</Typography>
                   <Chip size="small" label={statusLabel} color={statusColor} />
                 </Box>
                 <Divider />
@@ -108,7 +108,7 @@ export default function UserStatusClient() {
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
                 {copy.loggedOutTitle}
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5 }}>
+              <Typography variant="body2" color="textSecondary" sx={{ mb: 2.5 }}>
                 {copy.loggedOutDescription}
               </Typography>
               <Stack direction={{ xs: "column", sm: "row" }} spacing={1} sx={{ justifyContent: "center" }}>

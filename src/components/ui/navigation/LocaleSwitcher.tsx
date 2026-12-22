@@ -68,8 +68,7 @@ export default function LocaleSwitcher() {
             },
             "& .locale-glyph-active": { fill: accent, opacity: 1 },
             // Same lit ring as the theme toggle: on hover, keyboard focus, and while the menu is open.
-            "&:hover, &.Mui-focusVisible": glow,
-            ...(open ? glow : {}),
+            "&:hover, &.Mui-focusVisible, &[aria-expanded='true']": glow,
           };
         }}
       >

@@ -417,7 +417,7 @@ function EditorSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
             </Typography>
           )}
           <Tooltip title={item.title || copy.untitled} placement="right" arrow>
-            <Typography component="div" variant="caption" color="text.secondary" noWrap>
+            <Typography component="div" variant="caption" color="textSecondary" noWrap>
               {item.title || copy.untitled}
             </Typography>
           </Tooltip>
@@ -446,7 +446,7 @@ function EditorSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
       <Paper sx={{ width: "min(420px, calc(100% - 32px))", mx: "auto", mt: 8, p: 4 }}>
         <Stack spacing={2}>
           <Typography variant="h4" sx={{ fontWeight: 700 }}>{copy.editor}</Typography>
-          <Typography color="text.secondary">{copy.loginDescription}</Typography>
+          <Typography color="textSecondary">{copy.loginDescription}</Typography>
           {message && <Alert severity={message.severity}>{message.text}</Alert>}
           <Button
             component={Link}
@@ -503,7 +503,7 @@ function EditorSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
           <List dense disablePadding>
             {draftArticles.map((item) => articleListItem(item, true))}
             {draftArticles.length === 0 && (
-              <Typography color="text.secondary" variant="body2" sx={{ px: 2, py: 3 }}>
+              <Typography color="textSecondary" variant="body2" sx={{ px: 2, py: 3 }}>
                 {copy.noDrafts}
               </Typography>
             )}
@@ -545,7 +545,7 @@ function EditorSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
               </Accordion>
             ))}
             {publishedGroups.length === 0 && (
-            <Typography color="text.secondary" variant="body2" sx={{ px: 2, py: 3 }}>
+            <Typography color="textSecondary" variant="body2" sx={{ px: 2, py: 3 }}>
                 {copy.noPublished}
             </Typography>
             )}
@@ -609,7 +609,7 @@ function EditorSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
           direction={{ xs: "column", sm: "row" }}
           sx={{ justifyContent: "space-between", alignItems: { sm: "center" }, gap: 1, mb: 2 }}
         >
-          <Typography color="text.secondary" variant="body2">
+          <Typography color="textSecondary" variant="body2">
             {copy.editorDescription}
           </Typography>
           <Stack
@@ -728,40 +728,40 @@ function EditorSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
             {detailsTarget && (
               <Stack spacing={2} sx={{ pt: 0.5 }}>
                 <Box>
-                  <Typography variant="caption" color="text.secondary">{copy.title}</Typography>
+                  <Typography variant="caption" color="textSecondary">{copy.title}</Typography>
                   <Typography>{detailsTarget.title || copy.untitled}</Typography>
                 </Box>
                 <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2 }}>
                   <Box>
-                    <Typography variant="caption" color="text.secondary">{copy.status}</Typography>
+                    <Typography variant="caption" color="textSecondary">{copy.status}</Typography>
                     <Typography>{detailsTarget.pendingId ? copy.pendingDraft : copy.published}</Typography>
                   </Box>
                   <Box>
-                    <Typography variant="caption" color="text.secondary">{copy.language}</Typography>
+                    <Typography variant="caption" color="textSecondary">{copy.language}</Typography>
                     <Typography>{detailsTarget.locale.toUpperCase()}</Typography>
                   </Box>
                   <Box>
-                    <Typography variant="caption" color="text.secondary">Slug</Typography>
+                    <Typography variant="caption" color="textSecondary">Slug</Typography>
                     <Typography sx={{ overflowWrap: "anywhere" }}>{detailsTarget.slug}</Typography>
                   </Box>
                   <Box>
-                    <Typography variant="caption" color="text.secondary">{copy.lastUpdated}</Typography>
+                    <Typography variant="caption" color="textSecondary">{copy.lastUpdated}</Typography>
                     <Typography>{new Date(detailsTarget.updatedAt).toLocaleString(locale === "zh" ? "zh-CN" : "en-US")}</Typography>
                   </Box>
                   <Box>
-                    <Typography variant="caption" color="text.secondary">{copy.author}</Typography>
+                    <Typography variant="caption" color="textSecondary">{copy.author}</Typography>
                     <Typography>{detailsTarget.authorName ?? copy.noRecord}</Typography>
                   </Box>
                   <Box>
-                    <Typography variant="caption" color="text.secondary">{copy.owner}</Typography>
+                    <Typography variant="caption" color="textSecondary">{copy.owner}</Typography>
                     <Typography>{detailsTarget.ownerName ?? (detailsTarget.pendingId ? copy.noRecord : "—")}</Typography>
                   </Box>
                   <Box>
-                    <Typography variant="caption" color="text.secondary">{copy.lastEditor}</Typography>
+                    <Typography variant="caption" color="textSecondary">{copy.lastEditor}</Typography>
                     <Typography>{detailsTarget.lastEditedUserName ?? "—"}</Typography>
                   </Box>
                   <Box>
-                    <Typography variant="caption" color="text.secondary">{copy.source}</Typography>
+                    <Typography variant="caption" color="textSecondary">{copy.source}</Typography>
                     <Typography sx={{ overflowWrap: "anywhere" }}>
                       {detailsTarget.forkedFromPendingId
                         ? `Fork: ${detailsTarget.forkedFromPendingId}`
@@ -772,7 +772,7 @@ function EditorSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
                   </Box>
                 </Box>
                 <Box>
-                  <Typography variant="caption" color="text.secondary">{copy.tags}</Typography>
+                  <Typography variant="caption" color="textSecondary">{copy.tags}</Typography>
                   <Stack direction="row" spacing={1} useFlexGap sx={{ mt: 0.5, flexWrap: "wrap" }}>
                     {detailsTarget.tags.length > 0
                       ? detailsTarget.tags.map((tag) => <Chip key={tag} size="small" label={tag} />)
@@ -780,7 +780,7 @@ function EditorSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
                   </Stack>
                 </Box>
                 <Box>
-                  <Typography variant="caption" color="text.secondary">{copy.contributors}</Typography>
+                  <Typography variant="caption" color="textSecondary">{copy.contributors}</Typography>
                   <Stack spacing={0.75} sx={{ mt: 0.5 }}>
                     {detailsTarget.contributors.length > 0
                       ? detailsTarget.contributors.map((contributor) => (
@@ -790,7 +790,7 @@ function EditorSession({ auth }: { auth: ReturnType<typeof useAuth> }) {
                           sx={{ justifyContent: "space-between", gap: 2 }}
                         >
                           <Typography variant="body2">{contributor.name}</Typography>
-                          <Typography variant="body2" color="text.secondary">
+                          <Typography variant="body2" color="textSecondary">
                             {contributor.contributionCount} {copy.contributions}
                           </Typography>
                         </Stack>
