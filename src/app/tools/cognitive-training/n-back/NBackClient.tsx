@@ -354,7 +354,7 @@ export default function NBackClient() {
 
           <Box sx={{ mb: 2.5 }}>
             <Typography variant="h4" sx={{ fontWeight: 750, lineHeight: 1.2 }}>{copy.title}</Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>{copy.subtitle}</Typography>
+            <Typography variant="body2" color="textSecondary" sx={{ mt: 0.75 }}>{copy.subtitle}</Typography>
           </Box>
 
           <Box sx={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 1.25, mb: 2 }}>
@@ -491,7 +491,7 @@ export default function NBackClient() {
                   <Button size="large" variant="contained" startIcon={<PlayArrowRoundedIcon />} onClick={startSession} sx={{ px: 4, py: 1.25, borderRadius: 2.5, fontWeight: 700 }}>
                     {copy.stage.start}
                   </Button>
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" color="textSecondary">
                     {settings.mode === "dual" ? copy.stage.keyHintDual : settings.mode === "position" ? copy.stage.keyHintPos : copy.stage.keyHintLetter}
                   </Typography>
                 </Stack>
@@ -500,7 +500,7 @@ export default function NBackClient() {
               {phase === "running" && (
                 <Stack spacing={2.25} sx={{ alignItems: "center" }}>
                   <Stack direction="row" sx={{ width: "100%", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
-                    <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
+                    <Typography variant="caption" color="textSecondary" sx={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
                       {copy.stage.trialLabel(Math.max(0, trialIndex + 1), sessionTotal)}
                     </Typography>
                     <Chip size="small" color="primary" variant="outlined" label={`${sessionN}-Back`} sx={{ fontWeight: 700 }} />
@@ -629,7 +629,7 @@ export default function NBackClient() {
                   </Stack>
 
                   <Box>
-                    <Typography variant="caption" color="text.secondary">{copy.stage.combinedScore}</Typography>
+                    <Typography variant="caption" color="textSecondary">{copy.stage.combinedScore}</Typography>
                     <Typography variant="h2" color={score.combinedAccuracy >= 85 ? "success.main" : score.combinedAccuracy >= 60 ? "primary.main" : "warning.main"} sx={{ fontWeight: 850, fontVariantNumeric: "tabular-nums" }}>
                       {score.combinedAccuracy}%
                     </Typography>

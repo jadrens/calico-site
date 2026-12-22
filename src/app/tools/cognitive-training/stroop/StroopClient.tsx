@@ -241,7 +241,7 @@ export default function StroopClient() {
 
           <Box sx={{ mb: 2.5 }}>
             <Typography variant="h4" sx={{ fontWeight: 750, lineHeight: 1.2 }}>{copy.title}</Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>{copy.subtitle}</Typography>
+            <Typography variant="body2" color="textSecondary" sx={{ mt: 0.75 }}>{copy.subtitle}</Typography>
           </Box>
 
           <Box sx={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 1.25, mb: 2 }}>
@@ -351,14 +351,14 @@ export default function StroopClient() {
                   <Button size="large" variant="contained" startIcon={<PlayArrowRoundedIcon />} onClick={startSession} sx={{ px: 4, py: 1.25, borderRadius: 2.5, fontWeight: 700 }}>
                     {copy.stage.start}
                   </Button>
-                  <Typography variant="caption" color="text.secondary">{copy.stage.keyboardHint}</Typography>
+                  <Typography variant="caption" color="textSecondary">{copy.stage.keyboardHint}</Typography>
                 </Stack>
               )}
 
               {phase === "running" && trial && (
                 <Stack spacing={2.5} sx={{ alignItems: "center" }}>
                   <Stack direction="row" sx={{ width: "100%", alignItems: "center", justifyContent: "space-between" }}>
-                    <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
+                    <Typography variant="caption" color="textSecondary" sx={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
                       {copy.stage.trialProgress(trial.index + 1, totalTrials)}
                     </Typography>
                     <Button size="small" color="inherit" onClick={() => { activeTrialRef.current = null; setPhase("idle"); setTrial(null); }} sx={{ color: "text.secondary" }}>
@@ -433,7 +433,7 @@ export default function StroopClient() {
                     })}
                   </Box>
 
-                  <Typography variant="caption" color="text.secondary">{copy.stage.keyboardHint}</Typography>
+                  <Typography variant="caption" color="textSecondary">{copy.stage.keyboardHint}</Typography>
                 </Stack>
               )}
 
@@ -450,7 +450,7 @@ export default function StroopClient() {
                     ].map((metric) => (
                       <Card key={metric.label} variant="outlined" sx={{ borderRadius: 2 }}>
                         <CardContent sx={{ py: 1.5, "&:last-child": { pb: 1.5 } }}>
-                          <Typography variant="caption" color="text.secondary">{metric.label}</Typography>
+                          <Typography variant="caption" color="textSecondary">{metric.label}</Typography>
                           <Typography variant="h6" sx={{ fontWeight: 800, fontVariantNumeric: "tabular-nums", mt: 0.25 }}>
                             {metric.value}
                           </Typography>

@@ -745,14 +745,14 @@ export default function HanziClient() {
                   {entry.ids}
                 </Typography>
                 {entry.ids.includes("[") ? (
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" color="textSecondary">
                     {text.detail.sourceRef}
                   </Typography>
                 ) : null}
               </MetaRow>
             ) : (
               <MetaRow label={text.detail.ids}>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" color="textSecondary">
                   {text.detail.noIds}
                 </Typography>
               </MetaRow>
@@ -862,7 +862,7 @@ export default function HanziClient() {
             <Typography variant="h6" sx={{ fontFamily: "var(--font-jetbrains-mono)", fontWeight: 700 }}>
               {formatCodepoint(codepoint)}
             </Typography>
-            {block ? <Typography variant="body2" color="text.secondary">{text.blocks[block.key as keyof typeof text.blocks]}</Typography> : null}
+            {block ? <Typography variant="body2" color="textSecondary">{text.blocks[block.key as keyof typeof text.blocks]}</Typography> : null}
             <Stack direction="row" spacing={0.5} sx={{ mt: 0.75 }}>
               <Button size="small" startIcon={<ContentCopyRoundedIcon />} onClick={() => copy(character)}>
                 {text.copy}
@@ -878,7 +878,7 @@ export default function HanziClient() {
           <Box>
             <Stack direction="row" spacing={1} sx={{ alignItems: "baseline", flexWrap: "wrap", mb: 0.75 }}>
               <Typography variant="caption" sx={{ fontWeight: 700 }}>{text.detail.structure}</Typography>
-              <Typography variant="caption" color="text.secondary">{text.detail.structureHint}</Typography>
+              <Typography variant="caption" color="textSecondary">{text.detail.structureHint}</Typography>
             </Stack>
             <IdsPreview value={structureIds} size={160} />
           </Box>
@@ -894,7 +894,7 @@ export default function HanziClient() {
                 onClick={() => searchByRadical(radical.key)}
                 sx={{ fontFamily: HANZI_FONT }}
               />
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" color="textSecondary">
                 {`${text.detail.residual} ${radical.residual} · ${text.detail.total} ${core.totalStrokes[index]}`}
               </Typography>
             </Stack>
@@ -933,7 +933,7 @@ export default function HanziClient() {
                   ) : null}
                 </Stack>
               ) : (
-                <Typography variant="body2" color="text.secondary">{text.detail.noIds}</Typography>
+                <Typography variant="body2" color="textSecondary">{text.detail.noIds}</Typography>
               )
             ) : detailsError ? (
               <Alert
@@ -949,7 +949,7 @@ export default function HanziClient() {
             ) : (
               <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                 <CircularProgress size={14} />
-                <Typography variant="caption" color="text.secondary">{text.detailsLoading}</Typography>
+                <Typography variant="caption" color="textSecondary">{text.detailsLoading}</Typography>
               </Stack>
             )}
           </MetaRow>
@@ -966,7 +966,7 @@ export default function HanziClient() {
                   if (!values?.length) return null;
                   return (
                     <Stack key={key} direction="row" spacing={0.5} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-                      <Typography variant="caption" color="text.secondary" sx={{ minWidth: 70 }}>
+                      <Typography variant="caption" color="textSecondary" sx={{ minWidth: 70 }}>
                         {text.detail.variantLabels[key]}
                       </Typography>
                       {values.map((value) => {
@@ -1010,7 +1010,7 @@ export default function HanziClient() {
             {text.detail.glyphWiki}
           </Button>
         </Stack>
-        <Typography variant="caption" color="text.secondary">{text.detail.fontNote}</Typography>
+        <Typography variant="caption" color="textSecondary">{text.detail.fontNote}</Typography>
       </Stack>
     );
   };
@@ -1127,7 +1127,7 @@ export default function HanziClient() {
       <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
         {t.tools.hanzi.modes[mode]}
       </Typography>
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" color="textSecondary">
         {unit === "characters" ? text.results.characters(count) : text.results.records(count)}
       </Typography>
     </Stack>
@@ -1142,7 +1142,7 @@ export default function HanziClient() {
               <Typography variant="h4" sx={{ fontWeight: 700, fontFamily: "var(--font-inter)", mb: 0.75 }}>
                 {text.title}
               </Typography>
-              <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 820 }}>
+              <Typography variant="body1" color="textSecondary" sx={{ maxWidth: 820 }}>
                 {text.description}
               </Typography>
             </Box>
@@ -1171,7 +1171,7 @@ export default function HanziClient() {
           ) : !core ? (
             <Paper variant="outlined" sx={{ py: 10, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
               <CircularProgress />
-              <Typography color="text.secondary">{text.loading}</Typography>
+              <Typography color="textSecondary">{text.loading}</Typography>
             </Paper>
           ) : (
             <>
@@ -1306,7 +1306,7 @@ export default function HanziClient() {
                         >
                           {radicalGroups.map((group) => (
                             <Stack key={group.strokes} direction="row" spacing={1} sx={{ alignItems: "flex-start" }}>
-                              <Typography variant="caption" color="text.secondary" sx={{ width: 50, flexShrink: 0, pt: 0.75, whiteSpace: "nowrap" }}>
+                              <Typography variant="caption" color="textSecondary" sx={{ width: 50, flexShrink: 0, pt: 0.75, whiteSpace: "nowrap" }}>
                                 {group.strokes ? text.radical.radicalStrokes(group.strokes) : "—"}
                               </Typography>
                               <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.25 }}>
@@ -1367,7 +1367,7 @@ export default function HanziClient() {
                        </Stack>
 
                       <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between" }}>
-                        <Typography variant="caption" color="text.secondary">{text.filter.hint}</Typography>
+                        <Typography variant="caption" color="textSecondary">{text.filter.hint}</Typography>
                         {filterActive ? (
                           <Button size="small" onClick={clearFilters} sx={{ flexShrink: 0 }}>{text.filter.clear}</Button>
                         ) : null}
@@ -1407,11 +1407,11 @@ export default function HanziClient() {
                           },
                         }}
                       />
-                      <Typography variant="caption" color="text.secondary">{text.ids.hint}</Typography>
+                      <Typography variant="caption" color="textSecondary">{text.ids.hint}</Typography>
 
                       {/* Composer: everything below inserts at the caret of the field above. */}
                       <Stack direction="row" spacing={0.5} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ mr: 0.5, color: activeSlot ? "primary.main" : undefined }}>
+                        <Typography variant="caption" color="textSecondary" sx={{ mr: 0.5, color: activeSlot ? "primary.main" : undefined }}>
                           {activeSlot ? text.ids.operatorsSplit : text.ids.operators}
                         </Typography>
                         {IDS_OPERATORS.map((operator) => (
@@ -1434,7 +1434,7 @@ export default function HanziClient() {
                         ))}
                       </Stack>
                       <Stack direction="row" spacing={0.5} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ mr: 0.5, color: activeSlot ? "primary.main" : undefined }}>
+                        <Typography variant="caption" color="textSecondary" sx={{ mr: 0.5, color: activeSlot ? "primary.main" : undefined }}>
                           {activeSlot ? text.ids.componentsFill : text.ids.components}
                         </Typography>
                         {COMMON_COMPONENTS.map((component) => (
@@ -1449,7 +1449,7 @@ export default function HanziClient() {
                         ))}
                       </Stack>
                       <Stack direction="row" spacing={0.75} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
-                        <Typography variant="caption" color="text.secondary">{text.ids.examples}</Typography>
+                        <Typography variant="caption" color="textSecondary">{text.ids.examples}</Typography>
                         {IDS_EXAMPLES.map((example) => (
                           <Chip
                             key={`${example.operator ?? ""}${example.value}`}
@@ -1467,7 +1467,7 @@ export default function HanziClient() {
 
                       {arrangeComponents ? (
                         <Stack direction="row" spacing={0.5} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
-                          <Typography variant="caption" color="text.secondary" sx={{ mr: 0.5 }}>{text.ids.arrangeAs}</Typography>
+                          <Typography variant="caption" color="textSecondary" sx={{ mr: 0.5 }}>{text.ids.arrangeAs}</Typography>
                           {arrangeComponents.layouts.map((operator) => (
                             <Chip
                               key={operator}
@@ -1517,7 +1517,7 @@ export default function HanziClient() {
                             </Stack>
                             {activeSlot && activeAtom ? (
                               <>
-                                <Typography variant="caption" color="text.secondary">{text.ids.editActive}</Typography>
+                                <Typography variant="caption" color="textSecondary">{text.ids.editActive}</Typography>
                                 <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
                                   <TextField
                                     size="small"
@@ -1548,7 +1548,7 @@ export default function HanziClient() {
                                 </Stack>
                               </>
                             ) : (
-                              <Typography variant="caption" color="text.secondary">
+                              <Typography variant="caption" color="textSecondary">
                                 {text.ids.editHint} {text.ids.previewHint}
                               </Typography>
                             )}
@@ -1560,7 +1560,7 @@ export default function HanziClient() {
 
                   {mode === "usource" ? (
                     <Stack spacing={1.5}>
-                      <Typography variant="body2" color="text.secondary">{text.usource.intro}</Typography>
+                      <Typography variant="body2" color="textSecondary">{text.usource.intro}</Typography>
                       <TextField
                         label={text.usource.search}
                         value={uQuery}
@@ -1590,7 +1590,7 @@ export default function HanziClient() {
                           />
                         ))}
                       </Box>
-                      <Typography variant="caption" color="text.secondary">{text.usource.hint}</Typography>
+                      <Typography variant="caption" color="textSecondary">{text.usource.hint}</Typography>
                     </Stack>
                   ) : null}
                 </Box>
@@ -1636,7 +1636,7 @@ export default function HanziClient() {
                         <Box>
                           {resultsHeader(idsResults.total, "characters")}
                           {idsResults.completed ? (
-                            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: -1, mb: 1.5 }}>
+                            <Typography variant="caption" color="textSecondary" sx={{ display: "block", mt: -1, mb: 1.5 }}>
                               {text.ids.completed}{" "}
                               <Box component="span" sx={{ fontFamily: HANZI_FONT, color: "text.primary" }}>{idsResults.completed}</Box>
                             </Typography>
@@ -1645,7 +1645,7 @@ export default function HanziClient() {
                             detailsError && !details ? null : (
                               <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                                 <CircularProgress size={14} />
-                                <Typography variant="caption" color="text.secondary">{details ? text.ids.indexing : text.ids.waiting}</Typography>
+                                <Typography variant="caption" color="textSecondary">{details ? text.ids.indexing : text.ids.waiting}</Typography>
                               </Stack>
                             )
                           ) : idsResults.characters.length ? (
@@ -1658,7 +1658,7 @@ export default function HanziClient() {
                                   </Button>
                                 </Box>
                               ) : idsResults.total > idsResults.characters.length ? (
-                                <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
+                                <Typography variant="caption" color="textSecondary" sx={{ display: "block", mt: 1 }}>
                                   {text.ids.capped(idsResults.characters.length, idsResults.total)}
                                 </Typography>
                               ) : null}
@@ -1711,7 +1711,7 @@ export default function HanziClient() {
 
               <Paper variant="outlined" sx={{ mt: 4, p: { xs: 2, sm: 3 }, borderRadius: 2 }}>
                 <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>{text.about.title}</Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>{text.about.intro}</Typography>
+                <Typography variant="body2" color="textSecondary" sx={{ mb: 2 }}>{text.about.intro}</Typography>
                 <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(2, 1fr)" }, gap: 1.5, mb: 2 }}>
                   {text.about.cases.map((item) => (
                     <Box key={item.label} sx={{ display: "flex", gap: 1.25, p: 1.5, border: 1, borderColor: "divider", borderRadius: 1.5 }}>
@@ -1720,7 +1720,7 @@ export default function HanziClient() {
                       </Typography>
                       <Box>
                         <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>{item.title}</Typography>
-                        <Typography variant="body2" color="text.secondary">{item.body}</Typography>
+                        <Typography variant="body2" color="textSecondary">{item.body}</Typography>
                       </Box>
                     </Box>
                   ))}
@@ -1729,7 +1729,7 @@ export default function HanziClient() {
                 <Typography variant="body2" sx={{ mb: 2 }}>{text.about.process}</Typography>
                 <Divider sx={{ my: 2 }} />
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 0.75 }}>{text.about.sources}</Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>{text.about.sourceList}</Typography>
+                <Typography variant="body2" color="textSecondary" sx={{ mb: 1.5 }}>{text.about.sourceList}</Typography>
                 <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
                   <Button size="small" href="https://www.unicode.org/reports/tr38/" target="_blank" rel="noreferrer">UAX #38</Button>
                   <Button size="small" href="https://www.unicode.org/reports/tr45/" target="_blank" rel="noreferrer">UAX #45</Button>
@@ -1769,7 +1769,7 @@ function MetaRow({ label, children }: { label: ReactNode; children: ReactNode })
         "&:first-of-type": { borderTop: 0 },
       }}
     >
-      <Typography variant="caption" color="text.secondary" sx={{ pt: 0.25 }}>{label}</Typography>
+      <Typography variant="caption" color="textSecondary" sx={{ pt: 0.25 }}>{label}</Typography>
       <Box sx={{ minWidth: 0 }}>{children}</Box>
     </Box>
   );

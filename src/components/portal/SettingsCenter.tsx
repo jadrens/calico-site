@@ -105,10 +105,10 @@ export default function SettingsCenter() {
     {mode === "automatic" && <Box sx={{ mt: 3 }}>
       <Divider sx={{ mb: 3 }} />
       <Typography variant="h6" sx={{ fontWeight: 700 }}>{t.settings.location}</Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>{t.settings.locationHelp}</Typography>
+      <Typography variant="body2" color="textSecondary" sx={{ mb: 2 }}>{t.settings.locationHelp}</Typography>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2}><TextField type="number" fullWidth label={t.settings.latitude} value={latitude} onChange={(e) => setLatitude(e.target.value)} /><TextField type="number" fullWidth label={t.settings.longitude} value={longitude} onChange={(e) => setLongitude(e.target.value)} /></Stack>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ mt: 2 }}><Button variant="contained" onClick={saveManual}>{t.settings.save}</Button><Button variant="outlined" disabled={!!busy} startIcon={busy === "geo" ? <CircularProgress size={16} /> : <MyLocationIcon />} onClick={geolocate}>{t.settings.useLocation}</Button><Button variant="outlined" disabled={!!busy} startIcon={busy === "ip" ? <CircularProgress size={16} /> : <PublicIcon />} onClick={locateIp}>{t.settings.useIp}</Button></Stack>
-      {source && <Typography variant="caption" color="text.secondary" sx={{ mt: 1, display: "block" }}>{t.settings.source}: {t.settings.sources[source]}</Typography>}
+      {source && <Typography variant="caption" color="textSecondary" sx={{ mt: 1, display: "block" }}>{t.settings.source}: {t.settings.sources[source]}</Typography>}
       {solar && <Alert severity="info" sx={{ mt: 2 }}>{t.settings.solar.replace("{sunrise}", time(solar.sunrise)).replace("{sunset}", time(solar.sunset))}</Alert>}
     </Box>}
     {notice && <Alert severity={notice.error ? "error" : "success"} onClose={() => setNotice(null)} sx={{ mt: 2 }}>{notice.text}</Alert>}
@@ -120,32 +120,32 @@ export default function SettingsCenter() {
         label={t.settings.debug.showDebugInfo}
         control={<Switch checked={debugInfo} onChange={(_event, checked) => { setDebugInfo(checked); writeDebugInfoEnabled(checked); }} />}
       />
-      <Typography variant="body2" color="text.secondary">{t.settings.debug.showDebugInfoHelp}</Typography>
+      <Typography variant="body2" color="textSecondary">{t.settings.debug.showDebugInfoHelp}</Typography>
     </CardContent>
   </Card>;
 
   return <Box sx={{ width: "100%", maxWidth: 980 }}>
     <Typography component="h1" variant="h4" sx={{ mb: 1, fontWeight: 700 }}>{t.settings.title}</Typography>
-    <Typography color="text.secondary" sx={{ mb: 3 }}>{t.settings.description}</Typography>
+    <Typography color="textSecondary" sx={{ mb: 3 }}>{t.settings.description}</Typography>
 
     {isDesktop ? (
       <Box sx={{ display: "grid", gridTemplateColumns: "240px minmax(0, 1fr)", gap: 2.5, alignItems: "start" }}>
         <Card variant="outlined" sx={{ borderRadius: 3, position: "sticky", top: 24, overflow: "hidden" }}>
           <CardActionArea onClick={() => setSection("theme")} sx={{ p: 2, display: "flex", justifyContent: "flex-start", gap: 1.5, bgcolor: section === "theme" ? "action.selected" : "transparent" }}>
             <Box sx={{ width: 38, height: 38, borderRadius: 2, display: "grid", placeItems: "center", color: "primary.main", bgcolor: "action.hover" }}><DarkModeRoundedIcon /></Box>
-            <Box sx={{ flex: 1 }}><Typography sx={{ fontWeight: 700 }}>{t.theme.toggle}</Typography><Typography variant="caption" color="text.secondary">{modes.find((item) => item.value === mode)?.label}</Typography></Box>
+            <Box sx={{ flex: 1 }}><Typography sx={{ fontWeight: 700 }}>{t.theme.toggle}</Typography><Typography variant="caption" color="textSecondary">{modes.find((item) => item.value === mode)?.label}</Typography></Box>
             <ChevronRightRoundedIcon color="action" />
           </CardActionArea>
           <Divider />
           <CardActionArea onClick={() => setSection("llm")} sx={{ p: 2, display: "flex", justifyContent: "flex-start", gap: 1.5, bgcolor: section === "llm" ? "action.selected" : "transparent" }}>
             <Box sx={{ width: 38, height: 38, borderRadius: 2, display: "grid", placeItems: "center", color: "primary.main", bgcolor: "action.hover" }}><SmartToyRoundedIcon /></Box>
-            <Box sx={{ flex: 1 }}><Typography sx={{ fontWeight: 700 }}>{t.settings.llm.title}</Typography><Typography variant="caption" color="text.secondary">{t.settings.llm.subtitle}</Typography></Box>
+            <Box sx={{ flex: 1 }}><Typography sx={{ fontWeight: 700 }}>{t.settings.llm.title}</Typography><Typography variant="caption" color="textSecondary">{t.settings.llm.subtitle}</Typography></Box>
             <ChevronRightRoundedIcon color="action" />
           </CardActionArea>
           <Divider />
           <CardActionArea onClick={() => setSection("debug")} sx={{ p: 2, display: "flex", justifyContent: "flex-start", gap: 1.5, bgcolor: section === "debug" ? "action.selected" : "transparent" }}>
             <Box sx={{ width: 38, height: 38, borderRadius: 2, display: "grid", placeItems: "center", color: "primary.main", bgcolor: "action.hover" }}><BugReportRoundedIcon /></Box>
-            <Box sx={{ flex: 1 }}><Typography sx={{ fontWeight: 700 }}>{t.settings.debug.title}</Typography><Typography variant="caption" color="text.secondary">{debugInfo ? t.settings.debug.enabled : t.settings.debug.disabled}</Typography></Box>
+            <Box sx={{ flex: 1 }}><Typography sx={{ fontWeight: 700 }}>{t.settings.debug.title}</Typography><Typography variant="caption" color="textSecondary">{debugInfo ? t.settings.debug.enabled : t.settings.debug.disabled}</Typography></Box>
             <ChevronRightRoundedIcon color="action" />
           </CardActionArea>
         </Card>
@@ -159,19 +159,19 @@ export default function SettingsCenter() {
       <>
         <Accordion disableGutters sx={{ border: 1, borderColor: "divider", borderRadius: "16px !important", overflow: "hidden", boxShadow: "none", "&:before": { display: "none" } }}>
           <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />} sx={{ px: 2, minHeight: 72, bgcolor: "background.paper" }}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}><Box sx={{ width: 38, height: 38, borderRadius: 2, display: "grid", placeItems: "center", color: "primary.main", bgcolor: "action.hover" }}><DarkModeRoundedIcon /></Box><Box><Typography sx={{ fontWeight: 700 }}>{t.theme.toggle}</Typography><Typography variant="caption" color="text.secondary">{modes.find((item) => item.value === mode)?.label}</Typography></Box></Box>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}><Box sx={{ width: 38, height: 38, borderRadius: 2, display: "grid", placeItems: "center", color: "primary.main", bgcolor: "action.hover" }}><DarkModeRoundedIcon /></Box><Box><Typography sx={{ fontWeight: 700 }}>{t.theme.toggle}</Typography><Typography variant="caption" color="textSecondary">{modes.find((item) => item.value === mode)?.label}</Typography></Box></Box>
           </AccordionSummary>
           <AccordionDetails sx={{ px: 2, pb: 2.5, pt: 1 }}>{themeOptions}</AccordionDetails>
         </Accordion>
         <Accordion disableGutters sx={{ mt: 1.5, border: 1, borderColor: "divider", borderRadius: "16px !important", overflow: "hidden", boxShadow: "none", "&:before": { display: "none" } }}>
           <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />} sx={{ px: 2, minHeight: 72, bgcolor: "background.paper" }}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}><Box sx={{ width: 38, height: 38, borderRadius: 2, display: "grid", placeItems: "center", color: "primary.main", bgcolor: "action.hover" }}><SmartToyRoundedIcon /></Box><Box><Typography sx={{ fontWeight: 700 }}>{t.settings.llm.title}</Typography><Typography variant="caption" color="text.secondary">{t.settings.llm.subtitle}</Typography></Box></Box>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}><Box sx={{ width: 38, height: 38, borderRadius: 2, display: "grid", placeItems: "center", color: "primary.main", bgcolor: "action.hover" }}><SmartToyRoundedIcon /></Box><Box><Typography sx={{ fontWeight: 700 }}>{t.settings.llm.title}</Typography><Typography variant="caption" color="textSecondary">{t.settings.llm.subtitle}</Typography></Box></Box>
           </AccordionSummary>
           <AccordionDetails sx={{ px: 2, pb: 2.5, pt: 1 }}><LlmApiProfiles /></AccordionDetails>
         </Accordion>
         <Accordion disableGutters sx={{ mt: 1.5, border: 1, borderColor: "divider", borderRadius: "16px !important", overflow: "hidden", boxShadow: "none", "&:before": { display: "none" } }}>
           <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />} sx={{ px: 2, minHeight: 72, bgcolor: "background.paper" }}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}><Box sx={{ width: 38, height: 38, borderRadius: 2, display: "grid", placeItems: "center", color: "primary.main", bgcolor: "action.hover" }}><BugReportRoundedIcon /></Box><Box><Typography sx={{ fontWeight: 700 }}>{t.settings.debug.title}</Typography><Typography variant="caption" color="text.secondary">{debugInfo ? t.settings.debug.enabled : t.settings.debug.disabled}</Typography></Box></Box>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}><Box sx={{ width: 38, height: 38, borderRadius: 2, display: "grid", placeItems: "center", color: "primary.main", bgcolor: "action.hover" }}><BugReportRoundedIcon /></Box><Box><Typography sx={{ fontWeight: 700 }}>{t.settings.debug.title}</Typography><Typography variant="caption" color="textSecondary">{debugInfo ? t.settings.debug.enabled : t.settings.debug.disabled}</Typography></Box></Box>
           </AccordionSummary>
           <AccordionDetails sx={{ px: 2, pb: 2.5, pt: 1 }}>{debugOptions}</AccordionDetails>
         </Accordion>

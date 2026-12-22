@@ -174,7 +174,7 @@ export default function Navbar() {
                   {isAuthenticated && user ? user.nickname : "jadren"}
                 </Typography>
                 {isAuthenticated && user?.email && (
-                  <Typography variant="caption" color="text.secondary" noWrap sx={{ display: "block" }}>
+                  <Typography variant="caption" color="textSecondary" noWrap sx={{ display: "block" }}>
                     {user.email}
                   </Typography>
                 )}

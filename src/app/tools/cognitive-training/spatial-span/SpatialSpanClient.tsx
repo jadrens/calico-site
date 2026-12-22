@@ -333,7 +333,7 @@ export default function SpatialSpanClient() {
 
           <Box sx={{ mb: 2.5 }}>
             <Typography variant="h4" sx={{ fontWeight: 750, lineHeight: 1.2 }}>{copy.title}</Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>{copy.subtitle}</Typography>
+            <Typography variant="body2" color="textSecondary" sx={{ mt: 0.75 }}>{copy.subtitle}</Typography>
           </Box>
 
           <Box sx={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 1.25, mb: 2 }}>
@@ -494,7 +494,7 @@ export default function SpatialSpanClient() {
                 <Stack spacing={2.25} sx={{ alignItems: "center" }}>
                   {phase === "showing" && (
                     <Stack spacing={0.5} sx={{ alignItems: "center" }}>
-                      <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 650 }}>
+                      <Typography variant="body2" color="textSecondary" sx={{ fontWeight: 650 }}>
                         {copy.stage.watchHint}
                       </Typography>
                       <Typography variant="caption" color="primary" sx={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
@@ -519,7 +519,7 @@ export default function SpatialSpanClient() {
                       <Typography variant="h6" sx={{ fontWeight: 800 }}>
                         {activeRuleCopy.name}
                       </Typography>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" color="textSecondary">
                         {activeRuleCopy.instruction} · {copy.stage.tapProgress(tapped.length, sequence.length)}
                         {tapped.length > 0 && <> · {copy.stage.deselectHint}</>}
                       </Typography>
@@ -545,7 +545,7 @@ export default function SpatialSpanClient() {
                           />
                         )}
                       </Stack>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" color="textSecondary">
                         {copy.stage.legendExpected}
                       </Typography>
                     </Stack>

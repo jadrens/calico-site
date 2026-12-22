@@ -357,16 +357,16 @@ export default function ColourPickerClient() {
                   <Box sx={{ position: "absolute", left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%`, width: 22, height: 22, border: "3px solid white", borderRadius: "50%", transform: "translate(-50%, -50%)", bgcolor: solidHex, boxShadow: "0 1px 5px #0008", pointerEvents: "none" }} />
                 </Box>
 
-                <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 2 }}>{t.tools.colourPicker.hue}</Typography>
+                <Typography variant="caption" color="textSecondary" sx={{ display: "block", mt: 2 }}>{t.tools.colourPicker.hue}</Typography>
                 <Slider value={hsv.h} min={0} max={359} onChange={(_, value) => applyHsv({ ...hsv, h: value as number })} aria-label={t.tools.colourPicker.hue} sx={{ height: 10, py: 1.5, color: "transparent", "& .MuiSlider-rail": { opacity: 1, background: "linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)" }, "& .MuiSlider-track": { display: "none" }, "& .MuiSlider-thumb": { bgcolor: `hsl(${hsv.h}, 100%, 50%)`, border: "3px solid white", boxShadow: "0 1px 5px #0008" } }} />
 
-                <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>{t.tools.colourPicker.saturation}</Typography>
+                <Typography variant="caption" color="textSecondary" sx={{ display: "block", mt: 1 }}>{t.tools.colourPicker.saturation}</Typography>
                 <Slider value={hsv.s * 100} min={0} max={100} valueLabelDisplay="auto" onChange={(_, value) => applyHsv({ ...hsv, s: (value as number) / 100 })} aria-label={t.tools.colourPicker.saturation} sx={{ py: 1.5 }} />
 
-                <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>{t.tools.colourPicker.brightness}</Typography>
+                <Typography variant="caption" color="textSecondary" sx={{ display: "block", mt: 1 }}>{t.tools.colourPicker.brightness}</Typography>
                 <Slider value={hsv.v * 100} min={0} max={100} valueLabelDisplay="auto" onChange={(_, value) => applyHsv({ ...hsv, v: (value as number) / 100 })} aria-label={t.tools.colourPicker.brightness} sx={{ py: 1.5 }} />
 
-                <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>{t.tools.colourPicker.opacity}</Typography>
+                <Typography variant="caption" color="textSecondary" sx={{ display: "block", mt: 1 }}>{t.tools.colourPicker.opacity}</Typography>
                 <Box sx={{ height: 10, my: 1.5, px: 0.25, borderRadius: 2, backgroundImage: checker, backgroundSize: "10px 10px", backgroundPosition: "0 0, 0 5px, 5px -5px, -5px 0" }}>
                   <Slider value={rgba.a * 100} min={0} max={100} onChange={(_, value) => applyHsv(hsv, (value as number) / 100)} aria-label={t.tools.colourPicker.opacity} sx={{ display: "block", height: 10, p: 0, color: "transparent", "& .MuiSlider-rail": { opacity: 1, background: `linear-gradient(to right, transparent, ${solidHex})` }, "& .MuiSlider-track": { display: "none" }, "& .MuiSlider-thumb": { bgcolor: cssRgba, border: "3px solid white", boxShadow: "0 1px 5px #0008" } }} />
                 </Box>
@@ -393,7 +393,7 @@ export default function ColourPickerClient() {
                   <Stack spacing={1.25}>
                     {FORMAT_KEYS.map((format) => (
                       <Box key={format} sx={{ display: "grid", gridTemplateColumns: "58px minmax(0, 1fr) 36px", alignItems: "start", gap: 1 }}>
-                        <Typography variant="caption" color="text.secondary" sx={{ pt: 1.35, fontWeight: 700 }}>{format}</Typography>
+                        <Typography variant="caption" color="textSecondary" sx={{ pt: 1.35, fontWeight: 700 }}>{format}</Typography>
                         <TextField
                           size="small"
                           fullWidth
@@ -422,7 +422,7 @@ export default function ColourPickerClient() {
                     <Button size="small" variant="outlined" startIcon={<AddIcon />} onClick={addSwatch} disabled={swatches.includes(hexa)} sx={{ textTransform: "none", borderRadius: 2 }}>{t.tools.colourPicker.addSwatch}</Button>
                   </Stack>
                   {swatches.length === 0 ? (
-                    <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: "center" }}>{t.tools.colourPicker.emptySwatches}</Typography>
+                    <Typography variant="body2" color="textSecondary" sx={{ py: 2, textAlign: "center" }}>{t.tools.colourPicker.emptySwatches}</Typography>
                   ) : (
                     <Box sx={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 1 }}>
                       {swatches.map((color) => {

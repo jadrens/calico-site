@@ -228,7 +228,7 @@ export default function BlogContent({ posts, allViews, locale, allTags }: BlogCo
         )}
       </AnimatePresence>
 
-      <Typography variant="body2" color="text.secondary" role="status" aria-live="polite" sx={{ mb: 2 }}>
+      <Typography variant="body2" color="textSecondary" role="status" aria-live="polite" sx={{ mb: 2 }}>
         {filteredPosts.length} {t.blogPage.results}
       </Typography>
 
@@ -236,7 +236,7 @@ export default function BlogContent({ posts, allViews, locale, allTags }: BlogCo
       {filteredPosts.length === 0 ? (
         <Box sx={{ py: 6, px: 3, textAlign: "center", border: 1, borderColor: "divider", borderRadius: 3 }}>
           <SearchIcon sx={{ fontSize: 36, color: "text.disabled", mb: 1 }} />
-          <Typography color="text.secondary">{isFiltering ? t.blogPage.noMatches : t.blogPage.noPosts}</Typography>
+          <Typography color="textSecondary">{isFiltering ? t.blogPage.noMatches : t.blogPage.noPosts}</Typography>
           {isFiltering && <Button sx={{ mt: 2 }} onClick={clearFilters}>{t.blogPage.clearFilters}</Button>}
         </Box>
       ) : (

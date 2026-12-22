@@ -90,7 +90,7 @@ export default function AuthPageShell({
                 <Box sx={{ minWidth: 0 }}>
                   <Typography
                     variant="overline"
-                    color="primary.main"
+                    color="primary"
                     sx={{ display: "block", fontWeight: 800, letterSpacing: ".14em", lineHeight: 1.6 }}
                   >
                     {eyebrow}
@@ -105,7 +105,7 @@ export default function AuthPageShell({
                 </Box>
               </Stack>
 
-              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
+              <Typography variant="body2" color="textSecondary" sx={{ lineHeight: 1.7 }}>
                 {description}
               </Typography>
             </Stack>
@@ -128,7 +128,7 @@ export default function AuthPageShell({
         </Paper>
         <Typography
           variant="caption"
-          color="text.secondary"
+          color="textSecondary"
           sx={{ display: "block", mt: 2.5, textAlign: "center" }}
         >
           {t.auth.common.serviceFooter}

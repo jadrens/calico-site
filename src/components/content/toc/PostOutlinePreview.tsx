@@ -22,6 +22,6 @@ export default function PostOutlinePreview({ content, locale, slug }: { content:
   const { t } = useI18n();
   const headings = useMemo(() => extractHeadings(content), [content]);
   return headings.length === 0
-    ? <Typography variant="body2" color="text.secondary">{t.toc.noHeadings}</Typography>
+    ? <Typography variant="body2" color="textSecondary">{t.toc.noHeadings}</Typography>
     : <List dense disablePadding>{headings.map((heading) => <TocPreviewItem key={heading.id} heading={heading} locale={locale} slug={slug} />)}</List>;
 }

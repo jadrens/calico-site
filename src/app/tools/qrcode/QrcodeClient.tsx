@@ -161,7 +161,7 @@ export default function QrcodeClient() {
                 <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
                   {t.tools.qrcode.preview}
                 </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+                <Typography variant="body2" color="textSecondary" sx={{ mb: 3 }}>
                   {t.tools.qrcode.previewHint}
                 </Typography>
 

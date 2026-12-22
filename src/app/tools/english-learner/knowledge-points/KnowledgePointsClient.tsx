@@ -251,7 +251,7 @@ export default function KnowledgePointsClient() {
         </Stack>
 
         {ready && !models.length && <Stack direction={{ xs: "column", sm: "row" }} spacing={1} sx={{ alignItems: { sm: "center" } }}>
-          <Typography variant="body2" color="text.secondary">{copy.needsModel}</Typography>
+          <Typography variant="body2" color="textSecondary">{copy.needsModel}</Typography>
           <Button component={Link} href="/settings" size="small" sx={{ alignSelf: "flex-start", whiteSpace: "nowrap" }}>{copy.configure}</Button>
         </Stack>}
 
@@ -282,7 +282,7 @@ export default function KnowledgePointsClient() {
 
           <Box component="section" aria-labelledby="saved-knowledge-points">
             <Typography component="h2" variant="h6" id="saved-knowledge-points" sx={{ mb: 1 }}>{copy.savedNotes}</Typography>
-            {ready && !notes.length && <Typography color="text.secondary">{copy.empty}</Typography>}
+            {ready && !notes.length && <Typography color="textSecondary">{copy.empty}</Typography>}
             {notes.map(note => <Accordion key={note.id} disableGutters variant="outlined">
               <AccordionSummary expandIcon={<ExpandMoreRoundedIcon />}
                 id={`note-${note.id}-header`} aria-controls={`note-${note.id}-content`}>
@@ -292,7 +292,7 @@ export default function KnowledgePointsClient() {
                 <Stack spacing={1.5}>
                   {note.summary && <>
                     <Typography sx={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{note.summary}</Typography>
-                    <Typography variant="subtitle2" color="text.secondary">{copy.original}</Typography>
+                    <Typography variant="subtitle2" color="textSecondary">{copy.original}</Typography>
                   </>}
                   <Typography sx={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{note.source}</Typography>
                   <Stack direction="row" spacing={1} sx={{ justifyContent: "flex-end" }}>
@@ -315,7 +315,7 @@ export default function KnowledgePointsClient() {
               <Stack spacing={2} aria-busy={working}>
                 {question
                   ? <Typography component="h2" variant="h6" sx={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{question.prompt}</Typography>
-                  : <Typography color="text.secondary">{notes.length ? copy.reviewHint : copy.noQuestions}</Typography>
+                  : <Typography color="textSecondary">{notes.length ? copy.reviewHint : copy.noQuestions}</Typography>
                 }
                 {question && <>
                   <TextField label={copy.answer} multiline minRows={3} maxRows={10} fullWidth

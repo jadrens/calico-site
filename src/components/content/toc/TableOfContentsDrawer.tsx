@@ -134,7 +134,7 @@ export default function TableOfContentsDrawer({ open, onClose }: TableOfContents
       <Box sx={{ overflowY: "auto", flexGrow: 1 }}>
         {headings.length === 0 ? (
           <Box sx={{ p: 2 }}>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               {t.toc.noHeadings}
             </Typography>
           </Box>

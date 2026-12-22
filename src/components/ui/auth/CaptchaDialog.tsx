@@ -110,7 +110,7 @@ export default function CaptchaDialog() {
           <Stack spacing={2}>
             {reason === "captcha_invalid" ? <Alert severity="warning">{copy.retry}</Alert> : null}
             {error ? <Alert severity="error">{error}</Alert> : null}
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" color="textSecondary">
               {copy.hint.replace("{length}", String(challenge?.length ?? 5))}
             </Typography>
             <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>

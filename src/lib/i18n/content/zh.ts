@@ -48,6 +48,7 @@ export const zh: TranslationKeys = {
     beian: "豫ICP备2023022865号",
   },
   toc: {
+    backToTop: "回到顶部",
     contents: "目录",
     noHeadings: "暂无标题",
     toggleSection: "展开或收起章节",
@@ -94,6 +95,8 @@ export const zh: TranslationKeys = {
     retry: "重试",
   },
   codeBlock: {
+    expand: "展开全部 {lines} 行",
+    collapse: "收起",
     copy: "复制",
     copied: "已复制！",
   },

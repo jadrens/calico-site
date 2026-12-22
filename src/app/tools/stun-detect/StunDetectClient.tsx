@@ -335,14 +335,14 @@ export default function StunDetectClient() {
   const geoCell = (ip: string) => {
     const info = geo[ip];
     if (info === "loading" || info === undefined) return <CircularProgress size={12} />;
-    if (!info) return <Typography variant="body2" color="text.secondary">—</Typography>;
+    if (!info) return <Typography variant="body2" color="textSecondary">—</Typography>;
     return (
       <Box>
         <Typography variant="body2">
           {flagEmoji(info.countryCode)} {formatLocation(info) || "—"}
         </Typography>
         {(info.isp || info.as) && (
-          <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+          <Typography variant="caption" color="textSecondary" sx={{ display: "block" }}>
             {[info.isp || info.org, info.as].filter(Boolean).join(" · ")}
           </Typography>
         )}
@@ -360,7 +360,7 @@ export default function StunDetectClient() {
           <Typography variant="h4" sx={{ fontWeight: 700, mb: 1 }}>
             {s.title}
           </Typography>
-          <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
+          <Typography variant="body1" color="textSecondary" sx={{ mb: 4 }}>
             {s.description}
           </Typography>
 
@@ -445,7 +445,7 @@ export default function StunDetectClient() {
               )}
 
               {!results && (
-                <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
+                <Typography variant="body2" color="textSecondary" sx={{ mt: 2 }}>
                   {s.idleHint}
                 </Typography>
               )}
@@ -464,7 +464,7 @@ export default function StunDetectClient() {
                   <Typography variant="h6" sx={{ fontWeight: 700 }}>
                     {verdict.title}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                  <Typography variant="body2" color="textSecondary" sx={{ mt: 0.5 }}>
                     {verdict.detail}
                   </Typography>
                   <Typography variant="body2" sx={{ mt: 1.5 }}>
@@ -548,7 +548,7 @@ export default function StunDetectClient() {
             </Card>
           )}
 
-          <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 3 }}>
+          <Typography variant="caption" color="textSecondary" sx={{ display: "block", mt: 3 }}>
             {s.privacyNote}
           </Typography>
         </Box>

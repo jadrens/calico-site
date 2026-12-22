@@ -40,7 +40,7 @@ export default function Footer() {
           className="footer-avatar"
           sx={{ width: 48, height: 48, transition: "transform 0.2s", "&:hover": { transform: "scale(1.2)" } }}
         />
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           &copy; {year} jadren
         </Typography>
         <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", justifyContent: "center" }}>

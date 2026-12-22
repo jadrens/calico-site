@@ -49,7 +49,7 @@ export default async function PostPage({ params }: Props) {
       
       <PostClient post={client_post} views={views} slug={slug} incrementView={incrementView} locale={locale}
         allPosts={allPosts}
-        title={<Typography color="text.primary" className="text-sm">
+        title={<Typography color="textPrimary" className="text-sm">
               {post.title}
             </Typography>}
         md_content={<MarkdownContent content={post.content} />}

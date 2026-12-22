@@ -114,7 +114,7 @@ export default function CaptchaTestClient() {
       description={copy.description}
       icon={<VerifiedUserRoundedIcon fontSize="large" />}
       footer={
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {copy.rules}
         </Typography>
       }
@@ -131,7 +131,7 @@ export default function CaptchaTestClient() {
             </Alert>
           )
         ) : null}
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {t.auth.captcha.hint.replace("{length}", String(challenge?.length ?? 5))}
         </Typography>
         <Box
@@ -180,7 +180,7 @@ export default function CaptchaTestClient() {
           ].map(([label, value]) => (
             <Box key={label} sx={{ flex: 1 }}>
               <Typography variant="h6" sx={{ fontWeight: 700 }}>{value}</Typography>
-              <Typography variant="caption" color="text.secondary">{label}</Typography>
+              <Typography variant="caption" color="textSecondary">{label}</Typography>
             </Box>
           ))}
         </Stack>

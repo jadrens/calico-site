@@ -113,16 +113,16 @@ function SenseView({
       {sense.definition_zh && <Typography sx={{ color: "text.secondary", fontSize: "0.95rem", lineHeight: 1.6 }}>{sense.definition_zh}</Typography>}
       {meta.length > 0 && <Stack direction="row" useFlexGap spacing={0.75} sx={{ flexWrap: "wrap", pt: 0.25 }}>{meta.map((item, index) => <Chip key={`${item}-${index}`} size="small" variant="outlined" label={item} sx={{ height: 24, fontSize: "0.75rem", borderRadius: 1.5 }} />)}</Stack>}
       {(sense.examples || []).length > 0 && <Box sx={{ px: 1.75, py: 1.25, mt: 0.5, borderRadius: 2, borderLeft: 3, borderColor: "primary.main", bgcolor: "action.hover" }}>
-        <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontWeight: 750, letterSpacing: "0.06em", textTransform: "uppercase", mb: 0.75 }}>{labels.examples}</Typography>
+        <Typography variant="caption" color="textSecondary" sx={{ display: "block", fontWeight: 750, letterSpacing: "0.06em", textTransform: "uppercase", mb: 0.75 }}>{labels.examples}</Typography>
         <Stack spacing={1}>
           {(sense.examples || []).map((example, index) => <Box key={index}>
             {example.en && <Typography variant="body2" sx={{ fontStyle: "italic", color: "text.primary", lineHeight: 1.55 }}>{example.en}</Typography>}
-            {example.zh && <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.55, mt: 0.15 }}>{example.zh}</Typography>}
+            {example.zh && <Typography variant="body2" color="textSecondary" sx={{ lineHeight: 1.55, mt: 0.15 }}>{example.zh}</Typography>}
           </Box>)}
         </Stack>
       </Box>}
       {refs.length > 0 && <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center", pt: 0.5 }}>
-        <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>{labels.reference}:</Typography>
+        <Typography variant="caption" color="textSecondary" sx={{ fontWeight: 700 }}>{labels.reference}:</Typography>
         {refs.map((ref, index) => <Chip
           key={`${ref.target}-${index}`}
           size="small"
@@ -405,7 +405,7 @@ export function DictionaryLookup({ initialWord = "", embedded = false }: { initi
             inputValue={input} onInputChange={(_event, value) => { setInput(value); if (!value.trim()) setSuggestions([]); }}
             onChange={(_event, value) => { if (value && typeof value !== "string") void lookup(value.lookupKey); }}
             renderOption={(props, option) => <li {...props} key={`${option.lookupKey}-${option.target || "entry"}`}>
-              <Box sx={{ minWidth: 0 }}><Typography>{cleanDisplayWord(option.word)}</Typography>{option.meaning && <Typography variant="caption" color="text.secondary">{option.meaning}</Typography>}{option.isAlias && option.target && <Typography variant="caption" color="text.secondary">→ {cleanDisplayWord(option.target)}</Typography>}</Box>
+              <Box sx={{ minWidth: 0 }}><Typography>{cleanDisplayWord(option.word)}</Typography>{option.meaning && <Typography variant="caption" color="textSecondary">{option.meaning}</Typography>}{option.isAlias && option.target && <Typography variant="caption" color="textSecondary">→ {cleanDisplayWord(option.target)}</Typography>}</Box>
             </li>}
             renderInput={params => <TextField
               {...params}
@@ -429,7 +429,7 @@ export function DictionaryLookup({ initialWord = "", embedded = false }: { initi
         </Box>
 
         {!result && !loading && <Card variant="outlined" sx={{ borderRadius: 3 }}><CardContent sx={{ py: 7, textAlign: "center" }}>
-          <Typography color="text.secondary">{copy.startHint}</Typography>
+          <Typography color="textSecondary">{copy.startHint}</Typography>
         </CardContent></Card>}
 
         {result && <Box sx={{ display: { xs: "block", md: "grid" }, gridTemplateColumns: { md: "196px minmax(0, 1fr)" }, gap: 2.5, alignItems: "start" }}>
@@ -515,7 +515,7 @@ export function DictionaryLookup({ initialWord = "", embedded = false }: { initi
                           <Typography component="span" variant="body2" noWrap sx={{ fontSize: "inherit", fontWeight: "inherit" }}>{section.label}</Typography>
                         </Stack>
                         {section.count !== undefined && (
-                          <Typography component="span" variant="caption" color="text.secondary" sx={{ ml: 0.75, fontWeight: 700, flexShrink: 0 }}>
+                          <Typography component="span" variant="caption" color="textSecondary" sx={{ ml: 0.75, fontWeight: 700, flexShrink: 0 }}>
                             {section.count}
                           </Typography>
                         )}
@@ -566,7 +566,7 @@ export function DictionaryLookup({ initialWord = "", embedded = false }: { initi
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ justifyContent: "space-between", alignItems: { sm: "flex-start" } }}>
               <Box sx={{ minWidth: 0 }}>
                 <Typography variant="h3" component="h1" sx={{ fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.15, overflowWrap: "anywhere" }}>{cleanDisplayWord(result.entry.display_word || result.entry.word)}</Typography>
-                {result.isAlias && <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>{copy.alias}: {result.query}</Typography>}
+                {result.isAlias && <Typography variant="body2" color="textSecondary" sx={{ mt: 0.5 }}>{copy.alias}: {result.query}</Typography>}
               </Box>
               <Stack direction="row" spacing={1.25} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center" }}>
                 {result.entry.pronunciation?.br && <Stack direction="row" spacing={1} sx={{ alignItems: "center", px: 1.25, py: 0.65, borderRadius: 2, border: 1, borderColor: "divider", bgcolor: "action.hover" }}>
@@ -597,7 +597,7 @@ export function DictionaryLookup({ initialWord = "", embedded = false }: { initi
               {Object.entries(result.entry.labels || {}).filter(([, value]) => Boolean(value)).map(([key, value]) => <Chip key={key} size="small" variant="outlined" color={labelChipColor(key)} label={value === true ? key.toUpperCase() : `${key.toUpperCase()} ${String(value)}`} sx={{ height: 24, fontSize: "0.72rem", fontWeight: 750, letterSpacing: "0.04em", borderRadius: 1.5 }} />)}
             </Stack>}
             {(result.entry.forms || []).length > 0 && <Stack direction="row" spacing={0.75} useFlexGap sx={{ mt: 2, flexWrap: "wrap", alignItems: "center" }}>
-              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>{copy.wordForms}:</Typography>
+              <Typography variant="caption" color="textSecondary" sx={{ fontWeight: 700 }}>{copy.wordForms}:</Typography>
               {(result.entry.forms || []).map((form, index) => <Chip key={`${form}-${index}`} size="small" label={form} sx={{ height: 24, fontSize: "0.78rem", borderRadius: 1.5 }} />)}
             </Stack>}
           </CardContent></Card>
@@ -605,7 +605,7 @@ export function DictionaryLookup({ initialWord = "", embedded = false }: { initi
           {groupedSenses.map(([pos, senses]) => <Card key={pos} data-dict-target={`pos:${pos}`} data-dict-section={`pos:${pos}`} variant="outlined" sx={{ borderRadius: 3, scrollMarginTop: sectionScrollMargin }}><CardContent sx={{ p: { xs: 2.5, sm: 3.5 } }}>
             <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 1.25 }}>
               <Chip size="small" color={POS_COLORS[pos] || "default"} label={POS[pos]?.[locale] || pos} sx={{ height: 26, px: 0.5, fontWeight: 800, fontStyle: "italic", fontSize: "0.85rem", borderRadius: 1.5 }} />
-              <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>{senses.length}</Typography>
+              <Typography variant="caption" color="textSecondary" sx={{ fontWeight: 600 }}>{senses.length}</Typography>
             </Stack>
             <Divider />
             <Stack divider={<Divider flexItem sx={{ opacity: 0.5 }} />}>

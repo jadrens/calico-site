@@ -47,6 +47,7 @@ export const en = {
     beian: "豫ICP备2023022865号",
   },
   toc: {
+    backToTop: "Back to top",
     contents: "Contents",
     noHeadings: "No headings found",
     toggleSection: "Expand or collapse section",
@@ -93,6 +94,8 @@ export const en = {
     retry: "Retry",
   },
   codeBlock: {
+    expand: "Show all {lines} lines",
+    collapse: "Show less",
     copy: "Copy",
     copied: "Copied!",
   },

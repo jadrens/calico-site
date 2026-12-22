@@ -165,7 +165,7 @@ export default function VerifyEmailClient({
       description={copy.description}
       icon={<MarkEmailReadRoundedIcon fontSize="large" />}
       footer={
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {copy.verifiedPrompt}{" "}
           <MuiLink href="/login" sx={{ fontWeight: 700 }}>
             {copy.login}

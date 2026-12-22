@@ -128,13 +128,13 @@ html.theme-transition * {
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track { background: transparent; }
 
 ::-webkit-scrollbar-thumb {
-  background: #c9a87c;
-  border-radius: 3px;
+  background: color-mix(in srgb, var(--foreground) 25%, transparent);
+  border-radius: 4px;
 }
